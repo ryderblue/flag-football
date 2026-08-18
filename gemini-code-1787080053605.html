@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADAL Girls Flag Football — 3D Isometric Interactive Rulebook</title>
+  <style>
+    :root {
+      --bg-dark: #070b12;
+      --bg-card: #0f172a;
+      --bg-card-hover: #1e293b;
+      --border-color: #1e293b;
+      --border-highlight: #334155;
+      --accent-blue: #38bdf8;
+      --accent-emerald: #34d399;
+      --accent-orange: #fb923c;
+      --accent-yellow: #facc15;
+      --accent-red: #f87171;
+      --accent-purple: #c084fc;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --offense-color: #0284c7;
+      --defense-color: #e11d48;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-3d {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: white;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .sub-brand {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .app-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 380px;
+      background-color: var(--bg-card);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .search-box {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .search-input {
+      width: 100%;
+      background: #070b12;
+      border: 1px solid var(--border-highlight);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: white;
+      font-size: 0.85rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 16px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border-color);
+      scrollbar-width: none;
+    }
+
+    .category-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--accent-blue);
+      color: #000;
+      font-weight: 600;
+      border-color: var(--accent-blue);
+    }
+
+    .rules-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 12px;
+    }
+
+    .rules-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .rules-list::-webkit-scrollbar-thumb {
+      background: var(--border-highlight);
+      border-radius: 4px;
+    }
+
+    .rule-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .rule-item:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-highlight);
+    }
+
+    .rule-item.active {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--accent-blue);
+    }
+
+    .rule-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .rule-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .rule-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+
+    .tag-5yd { background: #eab308; color: #000; }
+    .tag-10yd { background: #f97316; color: #000; }
+    .tag-15yd { background: #ef4444; color: #fff; }
+    .tag-rule { background: #3b82f6; color: #fff; }
+    .tag-ot { background: #a855f7; color: #fff; }
+
+    .rule-item-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* MAIN STAGE */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #05080f;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .canvas-container {
+      flex: 1;
+      position: relative;
+      background: radial-gradient(circle at center, #0f1d2d 0%, #060a12 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      filter: drop-shadow(0 20px 40px rgba(0,0,0,0.8));
+    }
+
+    /* VIEWPORT CONTROLS */
+    .viewport-controls {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      display: flex;
+      gap: 8px;
+      background: rgba(15, 23, 42, 0.88);
+      padding: 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border-highlight);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+
+    .ctrl-btn {
+      background: #1e293b;
+      color: white;
+      border: 1px solid var(--border-highlight);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .ctrl-btn:hover {
+      background: #334155;
+      border-color: var(--accent-blue);
+    }
+
+    .ctrl-btn.active {
+      background: var(--accent-blue);
+      color: black;
+      font-weight: 700;
+      border-color: var(--accent-blue);
+    }
+
+    /* TIMELINE BAR */
+    .timeline-container {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .playback-btn {
+      background: var(--accent-blue);
+      border: none;
+      color: black;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    .playback-btn:active {
+      transform: scale(0.92);
+    }
+
+    .seek-slider {
+      flex: 1;
+      accent-color: var(--accent-blue);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .speed-select {
+      background: #070b12;
+      color: white;
+      border: 1px solid var(--border-highlight);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      outline: none;
+    }
+
+    /* RULE DETAIL PANEL */
+    .rule-panel {
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      padding: 14px 24px;
+      display: flex;
+      gap: 24px;
+      height: 175px;
+      flex-shrink: 0;
+      overflow-y: auto;
+    }
+
+    .rule-info-main {
+      flex: 2;
+    }
+
+    .rule-info-main h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .rule-source {
+      font-size: 0.72rem;
+      color: var(--accent-blue);
+      font-family: monospace;
+      font-weight: normal;
+    }
+
+    .rule-text {
+      font-size: 0.83rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .rule-adal-note {
+      font-size: 0.76rem;
+      background: rgba(236, 72, 153, 0.1);
+      border-left: 3px solid #ec4899;
+      padding: 6px 10px;
+      border-radius: 0 6px 6px 0;
+      color: #fbcfe8;
+    }
+
+    .rule-info-meta {
+      flex: 1;
+      border-left: 1px solid var(--border-color);
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .meta-block {
+      margin-bottom: 6px;
+    }
+
+    .meta-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .meta-value {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .meta-penalty {
+      color: var(--accent-orange);
+    }
+
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .legend-line {
+      width: 16px;
+      height: 3px;
+      border-radius: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <span class="badge-3d">3D ISOMETRIC</span>
+      <div>
+        <h1>Girls Flag Football Interactive Rulebook</h1>
+        <div class="sub-brand">ADAL Season Rules with 3D Vector Depth Simulation</div>
+      </div>
+    </div>
+    <div class="legend-bar">
+      <div class="legend-item"><span class="legend-dot" style="background: var(--offense-color);"></span> Offense (3D Cylinders)</div>
+      <div class="legend-item"><span class="legend-dot" style="background: var(--defense-color);"></span> Defense (3D Cylinders)</div>
+      <div class="legend-item"><span class="legend-line" style="background: #38bdf8;"></span> Line of Scrimmage</div>
+      <div class="legend-item"><span class="legend-line" style="background: #fb923c; border-top: 1px dashed;"></span> 7-Yd Rush Line</div>
+      <div class="legend-item"><span class="legend-line" style="background: #facc15;"></span> 15-Yd Zone Lines</div>
+    </div>
+  </header>
+
+  <div class="app-container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="search-box">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search rules, snapping, penalties..." />
+      </div>
+
+      <div class="category-tabs" id="categoryTabs">
+        <button class="cat-btn active" data-cat="all">All Rules (18)</button>
+        <button class="cat-btn" data-cat="formation">Formation & Snap</button>
+        <button class="cat-btn" data-cat="rush">Rushing & Blitz</button>
+        <button class="cat-btn" data-cat="pass">Pass & Catch</button>
+        <button class="cat-btn" data-cat="flags">Flags & Tackles</button>
+        <button class="cat-btn" data-cat="10yd">10-Yd Penalties</button>
+        <button class="cat-btn" data-cat="15yd">15-Yd Penalties</button>
+        <button class="cat-btn" data-cat="ot">Overtime & Field</button>
+      </div>
+
+      <div class="rules-list" id="rulesList">
+        <!-- Injected via JS -->
+      </div>
+    </aside>
+
+    <!-- MAIN 3D SIMULATOR STAGE -->
+    <main class="stage">
+      <div class="canvas-container" id="canvasContainer">
+        <canvas id="fieldCanvas"></canvas>
+
+        <div class="viewport-controls">
+          <button class="ctrl-btn" id="viewToggleBtn" title="Switch between Full Field and Scrimmage Zoom">🌐 Full Field View (Default)</button>
+          <button class="ctrl-btn" id="tiltToggleBtn" title="Adjust Isometric Angle">📐 Dynamic Pitch</button>
+        </div>
+      </div>
+
+      <!-- PLAYBACK TIMELINE -->
+      <div class="timeline-container">
+        <button class="playback-btn" id="playPauseBtn" title="Play/Pause">▶</button>
+        <button class="ctrl-btn" id="resetBtn" title="Restart Animation">↺</button>
+        <input type="range" id="seekSlider" class="seek-slider" min="0" max="100" step="0.1" value="0" />
+        <span id="timeDisplay" style="font-family: monospace; font-size: 0.8rem; color: var(--text-muted); width: 68px;">0.0s</span>
+        <select id="speedSelect" class="speed-select">
+          <option value="0.5">0.5x Speed</option>
+          <option value="1" selected>1.0x Speed</option>
+          <option value="1.5">1.5x Speed</option>
+          <option value="2">2.0x Speed</option>
+        </select>
+      </div>
+
+      <!-- RULE DETAIL PANEL -->
+      <div class="rule-panel" id="rulePanel">
+        <div class="rule-info-main">
+          <h2 id="panelTitle">
+            <span id="panelTitleText">Rule Name</span>
+            <span class="rule-source" id="panelSource"></span>
+          </h2>
+          <p class="rule-text" id="panelText">Rule description...</p>
+          <div class="rule-adal-note" id="panelAdalNote">
+            <strong>ADAL Specific / Key Rule:</strong> <span id="panelNoteText">Note details</span>
+          </div>
+        </div>
+        <div class="rule-info-meta">
+          <div class="meta-block">
+            <div class="meta-label">Penalty / Consequence</div>
+            <div class="meta-value meta-penalty" id="panelPenalty">None</div>
+          </div>
+          <div class="meta-block">
+            <div class="meta-label">3D Isometric Stage Action</div>
+            <div class="meta-value" id="panelStatus" style="font-family: monospace; font-size: 0.78rem; color: var(--accent-blue);">
+              Active Simulation
+            </div>
+          </div>
+          <div class="meta-block">
+            <div class="meta-label">ADAL Category</div>
+            <div class="meta-value" id="panelCategory">Formation</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    /* =========================================================================
+       RULES DATABASE (ADAL GIRLS FLAG FOOTBALL)
+       ========================================================================= */
+    const RULES_DATA = [
+      {
+        id: "snapping-rule-3d",
+        title: "Snapping & 2-Yard QB Minimum Depth",
+        cat: "formation",
+        tag: "SNAP DEPTH",
+        tagClass: "tag-rule",
+        source: "SNAPPING Rules 1-4",
+        text: "The center snaps the ball from the ground (does not have to be between legs). The ball may be snapped to any player whose feet are at least 2 yards behind the line of scrimmage (LOS). Direct under-center snaps are strictly illegal.",
+        adalNote: "Illustrated with 3D depth zone plane: QB must remain behind the glowing 2-yard boundary.",
+        penalty: "5 Yards (Illegal Snap / Procedure)",
+        duration: 7,
+        animate: (t, losX) => {
+          const offX = losX;
+          const isFlying = t >= 1.5 && t < 4.0;
+          const isCaught = t >= 4.0;
+          let ballX = offX;
+          let ballY = 20;
+          let ballZ = 0;
+
+          let status = "Center holds ball on ground at LOS. QB is legally set 3.5 yards deep in shotgun formation.";
+
+          if (isFlying) {
+            const p = (t - 1.5) / 2.5;
+            ballX = offX - p * 3.5;
+            ballY = 20;
+            // 3D Parabolic Arc
+            ballZ = Math.sin(p * Math.PI) * 2.2;
+            status = `Ball snapped along 3D arc (Altitude: ${ballZ.toFixed(1)} yds, Distance: ${(p*3.5).toFixed(1)} yds back to QB)`;
+          } else if (isCaught) {
+            ballX = offX - 3.5;
+            ballY = 20;
+            ballZ = 1.1;
+            status = "QB secures snap at 3.5 yards depth (Legally beyond the 2-yard minimum line).";
+          }
+
+          const players = [
+            { x: offX, y: 20, z: 0, role: "C (Snap)", team: "O", num: "50", crouch: !isCaught },
+            { x: offX - 3.5, y: 20, z: 0, role: "QB (Shotgun)", team: "O", num: "10", highlight: true },
+            { x: offX, y: 12, z: 0, role: "WR", team: "O", num: "88" },
+            { x: offX, y: 28, z: 0, role: "WR", team: "O", num: "7" },
+            { x: offX + 7.5, y: 20, z: 0, role: "RUSH", team: "D", num: "99" },
+            { x: offX + 2, y: 14, z: 0, role: "CB", team: "D", num: "24" }
+          ];
+
+          const annotations = [
+            // 3D Depth Zone Planes
+            { type: "depth_plane", x1: offX - 2, x2: offX, y1: 10, y2: 30, text: "ILLEGAL ZONE (< 2 YDS)", color: "rgba(239, 68, 68, 0.25)", border: "#ef4444" },
+            { type: "depth_plane", x1: offX - 7, x2: offX - 2, y1: 10, y2: 30, text: "LEGAL SHOTGUN ZONE (≥ 2 YDS)", color: "rgba(52, 211, 153, 0.20)", border: "#34d399" },
+            { type: "ruler3d", x1: offX, y1: 20, x2: offX - 3.5, y2: 20, text: "3.5 YDS SNAP DEPTH (MIN 2 YDS)" },
+            { type: "line3d", x: offX - 2, y1: 10, y2: 30, text: "2-YD MINIMUM LINE", color: "#facc15", height: 2.5 }
+          ];
+
+          return {
+            status,
+            players,
+            ball: { x: ballX, y: ballY, z: ballZ },
+            annotations
+          };
+        }
+      },
+      {
+        id: "field-dimensions-3d",
+        title: "Field Dimensions & 15-Yd Zones",
+        cat: "ot",
+        tag: "FIELD LAYOUT",
+        tagClass: "tag-rule",
+        source: "PLAYING FIELD Rules 1-5",
+        text: "The playing field is 75 yards long and 40 yards wide with two 10-yard end zones and five 15-yard zones. Cones mark 15 and 30-yard markers. Team area is more than 2 yards from sideline.",
+        adalNote: "ADAL fields use 15-yard zone intervals rather than standard 10-yard increments.",
+        penalty: "Field Layout Specification",
+        duration: 6,
+        animate: (t, losX) => {
+          return {
+            status: "Full 75-yard field + two 10-yard end zones with 3D turf extrusion & 15-yard zone markers.",
+            players: [],
+            ball: null,
+            annotations: [
+              { type: "line3d", x: 25, y1: 0, y2: 40, text: "15-YD ZONE LINE", color: "#facc15" },
+              { type: "line3d", x: 40, y1: 0, y2: 40, text: "30-YD ZONE LINE", color: "#facc15" },
+              { type: "line3d", x: 55, y1: 0, y2: 40, text: "45-YD ZONE LINE", color: "#facc15" }
+            ]
+          };
+        }
+      },
+      {
+        id: "offense-formation-7",
+        title: "7-Player Formation (4 on Line, 3 Backfield)",
+        cat: "formation",
+        tag: "FORMATION",
+        tagClass: "tag-rule",
+        source: "OFFENSE FORMATION Rules 1-3",
+        text: "7 players per team: 4 must line up on the line of scrimmage (LOS) and up to 3 in the backfield. Max 3 players off the line prior to snap.",
+        adalNote: "Minimum 5 players required to play. Maximum 3 in backfield.",
+        penalty: "5 Yards (Illegal Formation)",
+        duration: 6,
+        animate: (t, losX) => {
+          const offX = losX;
+          const players = [
+            // 4 on LOS
+            { x: offX, y: 10, z: 0, role: "WR", team: "O", num: "1", onLOS: true },
+            { x: offX, y: 16, z: 0, role: "TE", team: "O", num: "80", onLOS: true },
+            { x: offX, y: 20, z: 0, role: "C",  team: "O", num: "50", onLOS: true },
+            { x: offX, y: 30, z: 0, role: "WR", team: "O", num: "88", onLOS: true },
+            // 3 in backfield
+            { x: offX - 3.5, y: 20, z: 0, role: "QB", team: "O", num: "10" },
+            { x: offX - 4.5, y: 15, z: 0, role: "RB", team: "O", num: "24" },
+            { x: offX - 3.0, y: 25, z: 0, role: "SB", team: "O", num: "15" },
+            // Defense
+            { x: offX + 1.5, y: 10, z: 0, role: "CB", team: "D", num: "21" },
+            { x: offX + 7.5, y: 20, z: 0, role: "RUSH", team: "D", num: "99" },
+            { x: offX + 1.5, y: 30, z: 0, role: "CB", team: "D", num: "22" },
+            { x: offX + 6.0, y: 20, z: 0, role: "FS", team: "D", num: "32" }
+          ];
+
+          return {
+            status: "4 offensive players set on LOS; exactly 3 in backfield (Legal 7-player formation).",
+            players,
+            ball: { x: offX, y: 20, z: 0 },
+            annotations: [
+              { type: "line3d", x: offX, y1: 8, y2: 32, text: "4 ON LINE OF SCRIMMAGE", color: "#38bdf8", height: 2 }
+            ]
+          };
+        }
+      },
+      {
+        id: "legal-motion",
+        title: "Legal Motion (1 Player Lateral / Backwards)",
+        cat: "formation",
+        tag: "MOTION",
+        tagClass: "tag-rule",
+        source: "OFFENSE FORMATION Rule 4",
+        text: "Only ONE player off the line of scrimmage may be in motion at the snap, moving laterally or backwards (never towards the LOS).",
+        adalNote: "Moving forward toward the line before the snap is an Illegal Motion penalty.",
+        penalty: "5 Yards (Illegal Motion)",
+        duration: 7,
+        animate: (t, losX) => {
+          const offX = losX;
+          const p = Math.min(1, t / 4);
+          const motionY = 27 - p * 12;
+          const isSnapped = t > 4;
+
+          const players = [
+            { x: offX, y: 12, z: 0, role: "WR", team: "O", num: "1" },
+            { x: offX, y: 20, z: 0, role: "C",  team: "O", num: "50" },
+            { x: offX, y: 28, z: 0, role: "WR", team: "O", num: "88" },
+            { x: offX - 3.5, y: 20, z: 0, role: "QB", team: "O", num: "10" },
+            { x: offX - 2.5, y: motionY, z: 0, role: "MOTION", team: "O", num: "15", highlight: true },
+            { x: offX + 7.5, y: 20, z: 0, role: "RUSH", team: "D", num: "99" }
+          ];
+
+          return {
+            status: t < 4 ? "Slot receiver in legal lateral pre-snap motion across backfield." : "Ball snapped cleanly while motion runs parallel to LOS.",
+            players,
+            ball: isSnapped ? { x: offX - 3.5, y: 20, z: 1.0 } : { x: offX, y: 20, z: 0 },
+            annotations: [
+              { type: "ruler3d", x1: offX - 2.5, y1: 27, x2: offX - 2.5, y2: 15, text: "LEGAL LATERAL MOTION" }
+            ]
+          };
+        }
+      },
+      {
+        id: "defensive-7yd-rush",
+        title: "Defensive 7-Yard Rush & Max 2 Rushers",
+        cat: "rush",
+        tag: "RUSH",
+        tagClass: "tag-rule",
+        source: "DEFENSE RUSHING Rules 1-5",
+        text: "Defensive rushers must be at least 7 yards behind the LOS at the snap. A maximum of 2 rushers can rush the QB. No running starts allowed.",
+        adalNote: "Defenders within 7 yards cannot cross the line until a handoff or pass occurs.",
+        penalty: "5 Yards (Illegal Rush)",
+        duration: 7,
+        animate: (t, losX) => {
+          const offX = losX;
+          const p = Math.min(1, Math.max(0, (t - 1.5) / 4));
+          const r1X = (offX + 7.5) - p * 8.5;
+          const r2X = (offX + 7.5) - p * 7.5;
+
+          const players = [
+            { x: offX, y: 20, z: 0, role: "C", team: "O", num: "50" },
+            { x: offX - 3.5, y: 20, z: 0, role: "QB", team: "O", num: "10" },
+            { x: r1X, y: 18, z: 0, role: "RUSH 1", team: "D", num: "99", highlight: true },
+            { x: r2X, y: 22, z: 0, role: "RUSH 2", team: "D", num: "55", highlight: true },
+            { x: offX + 2.0, y: 12, z: 0, role: "CB (Held)", team: "D", num: "24" }
+          ];
+
+          return {
+            status: t < 1.5 ? "2 Rushers set stationary behind 7-Yard Line." : "2 Rushers legally blitzing into backfield from 7 yards depth.",
+            players,
+            ball: { x: offX - 3.5, y: 20, z: 1.0 },
+            annotations: [
+              { type: "line3d", x: offX + 7, y1: 8, y2: 32, text: "7-YARD RUSH LINE", color: "#fb923c", dashed: true, height: 2 }
+            ]
+          };
+        }
+      },
+      {
+        id: "qb-run-rule",
+        title: "Quarterback Run Rule (1 Run Per Series)",
+        cat: "rush",
+        tag: "QB RUN",
+        tagClass: "tag-rule",
+        source: "PASSING & RUSHING Rules 2, 4, 5",
+        text: "The QB can run the ball ONCE per series of downs. If the defense blitzes, the QB may run without using their designated run.",
+        adalNote: "Second unprovoked QB run in a series is penalized 5 yards and loss of down.",
+        penalty: "5 Yards + Loss of Down (Illegal QB Run)",
+        duration: 7,
+        animate: (t, losX) => {
+          const offX = losX;
+          const p = Math.min(1, Math.max(0, (t - 1.5) / 4));
+          const qbX = (offX - 3.5) + p * 10;
+          const qbY = 20 - Math.sin(p * Math.PI) * 4;
+
+          const players = [
+            { x: offX, y: 20, z: 0, role: "C", team: "O", num: "50" },
+            { x: qbX, y: qbY, z: 0, role: "QB", team: "O", num: "10", highlight: true },
+            { x: offX + 7.5, y: 15, z: 0, role: "CB", team: "D", num: "21" }
+          ];
+
+          return {
+            status: t < 1.5 ? "QB checks downfield (Has 1 designated run available)." : "QB scrambles past LOS using their 1 run per series.",
+            players,
+            ball: { x: qbX, y: qbY, z: 1.0 },
+            annotations: [
+              { type: "line3d", x: offX, y1: 10, y2: 30, text: "LINE OF SCRIMMAGE", color: "#38bdf8" }
+            ]
+          };
+        }
+      },
+      {
+        id: "free-release-no-bump",
+        title: "Free Release / No Bump-and-Run",
+        cat: "pass",
+        tag: "PASS DEF",
+        tagClass: "tag-rule",
+        source: "PASS DEFENSE Rule 1",
+        text: "Receivers are guaranteed a free release from the line of scrimmage. Defenders cannot make contact, jam, or play bump-and-run coverage.",
+        adalNote: "Defenders must maintain at least a 1-yard cushion off the LOS at the snap.",
+        penalty: "10 Yards (Defensive Holding / Illegal Contact)",
+        duration: 7,
+        animate: (t, losX) => {
+          const offX = losX;
+          const p = Math.min(1, Math.max(0, (t - 1.5) / 4));
+          const wrX = offX + p * 12;
+          const cbX = (offX + 3) + p * 11.5;
+
+          const players = [
+            { x: wrX, y: 12, z: 0, role: "WR", team: "O", num: "88", highlight: true },
+            { x: cbX, y: 13.5, z: 0, role: "CB", team: "D", num: "24", highlight: true }
+          ];
+
+          return {
+            status: t < 1.5 ? "Defender holds 1+ yard legal cushion off LOS." : "Receiver runs route freely with zero defensive jam contact.",
+            players,
+            ball: { x: offX - 3.5, y: 20, z: 1.0 },
+            annotations: [
+              { type: "ruler3d", x1: offX, y1: 12, x2: offX + 3, y2: 12, text: "FREE RELEASE CUSHION" }
+            ]
+          };
+        }
+      },
+      {
+        id: "no-blocking-screens",
+        title: "No Blocking or Moving Screens",
+        cat: "10yd",
+        tag: "10 YDS",
+        tagClass: "tag-10yd",
+        source: "GAME PLAY RULES 1 & PENALTIES Sec 2",
+        text: "NO BLOCKING OR MOVING SCREENS ALLOWED AT ANY TIME. Offensive players cannot initiate contact or run interference to shield the ball carrier.",
+        adalNote: "Flag football strictly prohibits offensive blocking downfield or at the line.",
+        penalty: "10 Yards (Illegal Blocking / Screen)",
+        duration: 7,
+        animate: (t, losX) => {
+          const offX = losX;
+          const p = Math.min(1, Math.max(0, (t - 1.5) / 4));
+          const isFoul = t > 3.2;
+
+          const rbX = offX + p * 9;
+          const blkX = offX + 5;
+          const defX = offX + 6;
+
+          const players = [
+            { x: rbX, y: 18, z: 0, role: "RB", team: "O", num: "24" },
+            { x: blkX, y: 22, z: 0, role: "BLOCKER", team: "O", num: "80", highlight: isFoul },
+            { x: defX, y: 22.5, z: 0, role: "DEFENDER", team: "D", num: "52", highlight: isFoul }
+          ];
+
+          return {
+            status: !isFoul ? "Runner advances downfield." : "FOUL! Offensive teammate screens/blocks approaching defender!",
+            players,
+            ball: { x: rbX, y: 18, z: 1.0 },
+            annotations: isFoul ? [
+              { type: "flag3d", x: blkX, y: 22, text: "ILLEGAL BLOCK / SCREEN (-10 YDS)" }
+            ] : []
+          };
+        }
+      },
+      {
+        id: "flag-guarding",
+        title: "Flag Guarding Violation",
+        cat: "10yd",
+        tag: "10 YDS",
+        tagClass: "tag-10yd",
+        source: "PENALTIES Sec 2 (10 Yard Penalties)",
+        text: "The ball carrier may not swat, push, or use hands/arms/ball to obstruct a defender from grabbing their flag belt.",
+        adalNote: "Stiff arming, batting hands down, or covering flags is penalized 10 yards and loss of down.",
+        penalty: "10 Yards + Loss of Down (Flag Guarding)",
+        duration: 7,
+        animate: (t, losX) => {
+          const offX = losX;
+          const p = Math.min(1, Math.max(0, (t - 1.5) / 4));
+          const isGuarding = t > 3.2;
+          const rbX = offX + p * 8;
+          const defX = rbX + 1.2;
+
+          const players = [
+            { x: rbX, y: 20, z: 0, role: "RUNNER", team: "O", num: "24", highlight: isGuarding },
+            { x: defX, y: 20.5, z: 0, role: "DEFENDER", team: "D", num: "33", highlight: isGuarding }
+          ];
+
+          return {
+            status: !isGuarding ? "Defender reaches for runner's flag belt." : "FOUL! Runner swats defender's arm away (Flag Guarding)!",
+            players,
+            ball: { x: rbX, y: 19.5, z: 1.0 },
+            annotations: isGuarding ? [
+              { type: "flag3d", x: rbX, y: 20, text: "FLAG GUARDING (-10 YDS & LOSS OF DOWN)" }
+            ] : []
+          };
+        }
+      },
+      {
+        id: "clean-flag-pull",
+        title: "Legal De-Flagging vs Tackling/Holding",
+        cat: "flags",
+        tag: "DEFENSE",
+        tagClass: "tag-rule",
+        source: "DEFENSIVE DE-FLAGGING Rule 1",
+        text: "The defender must make a play at the flags. Holding or tackling the ball carrier while attempting to de-flag is a 15-yard unsportsmanlike penalty.",
+        adalNote: "Clean flag detachment whistled dead immediately at the spot of the pull.",
+        penalty: "15 Yards (Tackling / Holding Carrier)",
+        duration: 7,
+        animate: (t, losX) => {
+          const offX = losX;
+          const p = Math.min(1, Math.max(0, (t - 1.5) / 4));
+          const isPulled = t > 3.5;
+          const runnerX = offX + Math.min(p, 0.6) * 8;
+
+          const players = [
+            { x: runnerX, y: 20, z: 0, role: "RUNNER", team: "O", num: "12", flagMissing: isPulled },
+            { x: runnerX + 0.8, y: 20.5, z: 0, role: "DEFENDER", team: "D", num: "28", highlight: isPulled }
+          ];
+
+          return {
+            status: !isPulled ? "Defender tracks hip level for velcro flag." : "FLAG PULLED! Play whistled dead at the spot of de-flagging.",
+            players,
+            ball: { x: runnerX, y: 20, z: 1.0 },
+            annotations: isPulled ? [
+              { type: "badge3d", x: runnerX, y: 20, text: "DE-FLAGGED! BALL DEAD", color: "#34d399" }
+            ] : []
+          };
+        }
+      },
+      {
+        id: "fumbles-dead-ball",
+        title: "Fumbles & Loose Balls Are Dead on Ground",
+        cat: "flags",
+        tag: "FUMBLE",
+        tagClass: "tag-rule",
+        source: "FUMBLES Rules 1-5",
+        text: "All fumbles and loose balls that touch the ground are immediately DEAD and unplayable. The ball is marked where it slipped/dropped, not where it rolled.",
+        adalNote: "A fumble dropped in the offense's own end zone results in a Safety (2 points).",
+        penalty: "Dead Ball at Spot of Fumble",
+        duration: 7,
+        animate: (t, losX) => {
+          const offX = losX;
+          const isFumbled = t > 2.5;
+          const isGrounded = t > 4.0;
+          const runnerX = offX + Math.min(t / 2.5, 1) * 5;
+          const fumbleX = offX + 5;
+          const ballX = isGrounded ? fumbleX + 1.5 : (isFumbled ? fumbleX + (t - 2.5) * 0.8 : runnerX);
+          const ballZ = isGrounded ? 0 : (isFumbled ? Math.max(0, 1.0 - (t - 2.5) * 0.7) : 1.0);
+
+          const players = [
+            { x: runnerX + (isFumbled ? 1.5 : 0), y: 20, z: 0, role: "RUNNER", team: "O", num: "24" }
+          ];
+
+          return {
+            status: !isFumbled ? "Ball carrier running with possession." : (isGrounded ? "BALL HITS TURF: Dead immediately at spot of drop!" : "Ball slipping in midair..."),
+            players,
+            ball: { x: ballX, y: 20.5, z: ballZ },
+            annotations: isGrounded ? [
+              { type: "badge3d", x: fumbleX, y: 20.5, text: "DEAD BALL AT SPOT OF DROP", color: "#f87171" }
+            ] : []
+          };
+        }
+      },
+      {
+        id: "roughing-the-passer",
+        title: "Roughing the Passer / Arm Contact",
+        cat: "10yd",
+        tag: "10 YDS",
+        tagClass: "tag-10yd",
+        source: "DEFENSE RUSHING Rule 4; PENALTIES Sec 2",
+        text: "Rushers must avoid hitting the QB's arm, even during and after the follow-through throwing motion. Automatic first down awarded.",
+        adalNote: "Defenders must play the flag belt; hitting the throwing arm is strictly penalized.",
+        penalty: "10 Yards + Automatic First Down",
+        duration: 7,
+        animate: (t, losX) => {
+          const offX = losX;
+          const isThrow = t > 2.2;
+          const isContact = t > 3.0;
+          const rusherX = (offX + 7) - Math.min(t / 3.0, 1) * 10;
+          const ballX = isThrow ? (offX - 3.5) + (t - 2.2) * 5 : (offX - 3.5);
+          const ballZ = isThrow ? 1.2 + Math.sin((t - 2.2) * 0.8) * 1.5 : 1.2;
+
+          const players = [
+            { x: offX - 3.5, y: 20, z: 0, role: "QB", team: "O", num: "10", highlight: isContact },
+            { x: isContact ? offX - 3.0 : rusherX, y: 20, z: 0, role: "RUSHER", team: "D", num: "99", highlight: isContact }
+          ];
+
+          return {
+            status: !isContact ? "QB releases forward pass as rusher closes in." : "FOUL! Rusher swats QB's throwing arm during release — Roughing Passer!",
+            players,
+            ball: { x: ballX, y: 18, z: ballZ },
+            annotations: isContact ? [
+              { type: "flag3d", x: offX - 3.5, y: 20, text: "ROUGHING PASSER (-10 YDS & AUTO 1ST)" }
+            ] : []
+          };
+        }
+      },
+      {
+        id: "pass-interference",
+        title: "Defensive Pass Interference (DPI)",
+        cat: "10yd",
+        tag: "10 YDS",
+        tagClass: "tag-10yd",
+        source: "PENALTIES Sec 2 (10 Yard Penalties)",
+        text: "Defenders cannot play through the receiver or initiate body contact to disrupt a catch. Automatic first down awarded.",
+        adalNote: "Receivers have full right to the ball in flight without defensive interference.",
+        penalty: "10 Yards + Automatic First Down (DPI)",
+        duration: 7,
+        animate: (t, losX) => {
+          const offX = losX;
+          const targetX = offX + 14;
+          const isThrown = t > 1.5;
+          const isFoul = t > 4.0;
+          const ballX = isThrown ? (offX - 3.5) + ((t - 1.5) / 3.5) * 17.5 : (offX - 3.5);
+          const ballZ = isThrown ? Math.sin(((t - 1.5) / 3.5) * Math.PI) * 2.8 : 1.0;
+
+          const players = [
+            { x: targetX, y: 15, z: 0, role: "WR", team: "O", num: "1", highlight: isFoul },
+            { x: isFoul ? targetX + 0.3 : targetX + 2.5, y: 15.2, z: 0, role: "CB", team: "D", num: "21", highlight: isFoul }
+          ];
+
+          return {
+            status: !isFoul ? "Pass arcing downfield towards receiver." : "FOUL! Defender cuts into receiver path before ball arrives (DPI)!",
+            players,
+            ball: { x: ballX, y: 15, z: ballZ },
+            annotations: isFoul ? [
+              { type: "flag3d", x: targetX, y: 15, text: "DEFENSIVE PASS INTERFERENCE (DPI)" }
+            ] : []
+          };
+        }
+      },
+      {
+        id: "charging-penalty",
+        title: "Charging into Set Defender",
+        cat: "15yd",
+        tag: "15 YDS",
+        tagClass: "tag-15yd",
+        source: "PENALTIES Sec 3 (15 Yard Penalties)",
+        text: "Charging is defined as when a defensive player has established set feet and the ball carrier charges directly into them rather than attempting to avoid contact.",
+        adalNote: "15-yard unsportsmanlike penalty enforced from the spot of the foul.",
+        penalty: "15 Yards from Spot (Unsportsmanlike Conduct)",
+        duration: 7,
+        animate: (t, losX) => {
+          const offX = losX;
+          const p = Math.min(1, Math.max(0, (t - 1.5) / 3.5));
+          const isCollide = t > 3.5;
+          const runnerX = offX + p * 6;
+          const defX = offX + 6;
+
+          const players = [
+            { x: runnerX, y: 20, z: 0, role: "RUNNER", team: "O", num: "34", highlight: isCollide },
+            { x: defX, y: 20, z: 0, role: "SET DEF", team: "D", num: "55", highlight: isCollide }
+          ];
+
+          return {
+            status: !isCollide ? "Defender establishes set feet in running lane." : "COLLISION! Runner lowers shoulder into set defender — 15-Yard Charging Foul!",
+            players,
+            ball: { x: runnerX, y: 20, z: 1.0 },
+            annotations: isCollide ? [
+              { type: "flag3d", x: defX, y: 20, text: "CHARGING (-15 YDS FROM SPOT)" }
+            ] : [
+              { type: "badge3d", x: defX, y: 20, text: "DEFENDER FEET SET", color: "#38bdf8" }
+            ]
+          };
+        }
+      },
+      {
+        id: "overtime-system",
+        title: "Playoff Overtime Progression (1st, 2nd, 3rd OT)",
+        cat: "ot",
+        tag: "OVERTIME",
+        tagClass: "tag-ot",
+        source: "OVERTIME (Playoffs only) Rules 1-6",
+        text: "1st OT begins at 30-yd line (4 downs). 2nd OT begins at 15-yd line (4 downs). 3rd+ OT begins at 8-yd line with only ONE play to score.",
+        adalNote: "Each team gets 1 timeout per OT period. Both teams get equal possession opportunities.",
+        penalty: "Playoff Tiebreaker Format",
+        duration: 9,
+        animate: (t, losX) => {
+          let otSpot = 30;
+          let otLabel = "1st OT: 30-YARD LINE (4 Downs to score)";
+          if (t >= 3 && t < 6) {
+            otSpot = 15;
+            otLabel = "2nd OT: 15-YARD LINE (4 Downs to score)";
+          } else if (t >= 6) {
+            otSpot = 8;
+            otLabel = "3rd+ OT: 8-YARD LINE (1 PLAY ONLY TO SCORE)";
+          }
+
+          const targetX = 85 - otSpot; // 85 is defensive goal line
+          const players = [
+            { x: targetX, y: 20, z: 0, role: "C", team: "O", num: "50" },
+            { x: targetX - 3.5, y: 20, z: 0, role: "QB", team: "O", num: "10" }
+          ];
+
+          return {
+            status: `Current Playoff Overtime Stage: ${otLabel}`,
+            players,
+            ball: { x: targetX, y: 20, z: 0 },
+            annotations: [
+              { type: "line3d", x: targetX, y1: 8, y2: 32, text: otLabel, color: "#c084fc", height: 2.5 }
+            ]
+          };
+        }
+      }
+    ];
+
+    /* =========================================================================
+       3D ISOMETRIC VECTOR ENGINE
+       ========================================================================= */
+    const canvas = document.getElementById("fieldCanvas");
+    const ctx = canvas.getContext("2d");
+    const container = document.getElementById("canvasContainer");
+
+    const TOTAL_LENGTH = 95; // 10 yd EZ + 75 yd field + 10 yd EZ
+    const FIELD_WIDTH = 40;
+    const EZ_LENGTH = 10;
+
+    // View State: Default to FULL FIELD VIEW
+    let isZoomed = false;
+    let pitchMultiplier = 1.0;
+    let currentRuleIndex = 0;
+    let isPlaying = true;
+    let animTime = 0;
+    let playbackSpeed = 1.0;
+    let lastTimestamp = null;
+
+    function resizeCanvas() {
+      const containerWidth = container.clientWidth - 24;
+      const containerHeight = container.clientHeight - 24;
+      const aspect = 16 / 9;
+      let w = containerWidth;
+      let h = w / aspect;
+
+      if (h > containerHeight) {
+        h = containerHeight;
+        w = h * aspect;
+      }
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+
+    /* 3D Isometric Projection Matrix */
+    function project3D(x, y, z, W, H, losX) {
+      let scale, centerX, centerY, centerFieldX, centerFieldY;
+
+      if (!isZoomed) {
+        // FULL FIELD 3D ISOMETRIC (DEFAULT)
+        scale = (W / TOTAL_LENGTH) * 0.92;
+        centerX = W * 0.50;
+        centerY = H * 0.46;
+        centerFieldX = TOTAL_LENGTH / 2; // 47.5
+        centerFieldY = FIELD_WIDTH / 2;   // 20
+      } else {
+        // SCRIMMAGE ZOOM 3D ISOMETRIC
+        scale = (W / 24) * 0.75;
+        centerX = W * 0.50;
+        centerY = H * 0.52;
+        centerFieldX = losX;
+        centerFieldY = FIELD_WIDTH / 2;   // 20
+      }
+
+      const dx = x - centerFieldX;
+      const dy = y - centerFieldY;
+
+      // Isometric slant angles
+      const isoAngleX = 0.98;
+      const isoAngleY = 0.50;
+      const pitch = 0.38 * pitchMultiplier;
+      const zHeightScale = 1.25;
+
+      const screenX = centerX + (dx * isoAngleX - dy * isoAngleY) * scale;
+      const screenY = centerY + (dx * isoAngleX * 0.26 + dy * isoAngleY * 0.95) * scale * pitch - (z * scale * zHeightScale);
+
+      return { x: screenX, y: screenY, scale };
+    }
+
+    /* Draw 3D Isometric Field Block */
+    function drawField3D(W, H, losX) {
+      ctx.clearRect(0, 0, W, H);
+
+      // Turf Corners
+      const p00 = project3D(0, 0, 0, W, H, losX);
+      const p10 = project3D(TOTAL_LENGTH, 0, 0, W, H, losX);
+      const p11 = project3D(TOTAL_LENGTH, FIELD_WIDTH, 0, W, H, losX);
+      const p01 = project3D(0, FIELD_WIDTH, 0, W, H, losX);
+
+      // Thickness base points (z = -2.5)
+      const slabDepth = isZoomed ? -1.5 : -2.5;
+      const b01 = project3D(0, FIELD_WIDTH, slabDepth, W, H, losX);
+      const b11 = project3D(TOTAL_LENGTH, FIELD_WIDTH, slabDepth, W, H, losX);
+      const b10 = project3D(TOTAL_LENGTH, 0, slabDepth, W, H, losX);
+
+      // 3D Slab Front Faces (Concrete / Ground depth)
+      ctx.fillStyle = "#0c1f14";
+      ctx.beginPath();
+      ctx.moveTo(p01.x, p01.y);
+      ctx.lineTo(p11.x, p11.y);
+      ctx.lineTo(b11.x, b11.y);
+      ctx.lineTo(b01.x, b01.y);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.fillStyle = "#08140c";
+      ctx.beginPath();
+      ctx.moveTo(p11.x, p11.y);
+      ctx.lineTo(p10.x, p10.y);
+      ctx.lineTo(b10.x, b10.y);
+      ctx.lineTo(b11.x, b11.y);
+      ctx.closePath();
+      ctx.fill();
+
+      // Top Turf Surface
+      ctx.fillStyle = "#1e4e2b";
+      ctx.beginPath();
+      ctx.moveTo(p00.x, p00.y);
+      ctx.lineTo(p10.x, p10.y);
+      ctx.lineTo(p11.x, p11.y);
+      ctx.lineTo(p01.x, p01.y);
+      ctx.closePath();
+      ctx.fill();
+
+      // Alternating 5-Yard Grass Stripes
+      for (let x = 0; x < TOTAL_LENGTH; x += 5) {
+        const s0 = project3D(x, 0, 0, W, H, losX);
+        const s1 = project3D(x + 5, 0, 0, W, H, losX);
+        const s2 = project3D(x + 5, FIELD_WIDTH, 0, W, H, losX);
+        const s3 = project3D(x, FIELD_WIDTH, 0, W, H, losX);
+
+        ctx.fillStyle = (Math.floor(x / 5) % 2 === 0) ? "rgba(255, 255, 255, 0.04)" : "rgba(0, 0, 0, 0.06)";
+        ctx.beginPath();
+        ctx.moveTo(s0.x, s0.y);
+        ctx.lineTo(s1.x, s1.y);
+        ctx.lineTo(s2.x, s2.y);
+        ctx.lineTo(s3.x, s3.y);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // End Zones (Navy/Slate)
+      const ezL0 = project3D(0, 0, 0, W, H, losX);
+      const ezL1 = project3D(EZ_LENGTH, 0, 0, W, H, losX);
+      const ezL2 = project3D(EZ_LENGTH, FIELD_WIDTH, 0, W, H, losX);
+      const ezL3 = project3D(0, FIELD_WIDTH, 0, W, H, losX);
+
+      ctx.fillStyle = "rgba(15, 23, 42, 0.85)";
+      ctx.beginPath();
+      ctx.moveTo(ezL0.x, ezL0.y);
+      ctx.lineTo(ezL1.x, ezL1.y);
+      ctx.lineTo(ezL2.x, ezL2.y);
+      ctx.lineTo(ezL3.x, ezL3.y);
+      ctx.closePath();
+      ctx.fill();
+
+      const ezR0 = project3D(TOTAL_LENGTH - EZ_LENGTH, 0, 0, W, H, losX);
+      const ezR1 = project3D(TOTAL_LENGTH, 0, 0, W, H, losX);
+      const ezR2 = project3D(TOTAL_LENGTH, FIELD_WIDTH, 0, W, H, losX);
+      const ezR3 = project3D(TOTAL_LENGTH - EZ_LENGTH, FIELD_WIDTH, 0, W, H, losX);
+
+      ctx.beginPath();
+      ctx.moveTo(ezR0.x, ezR0.y);
+      ctx.lineTo(ezR1.x, ezR1.y);
+      ctx.lineTo(ezR2.x, ezR2.y);
+      ctx.lineTo(ezR3.x, ezR3.y);
+      ctx.closePath();
+      ctx.fill();
+
+      // 15-Yard Zone Markings (0, 15, 30, 45, 60, 75 yards)
+      for (let y = 0; y <= 75; y += 15) {
+        const yardX = y + EZ_LENGTH;
+        const l0 = project3D(yardX, 0, 0, W, H, losX);
+        const l1 = project3D(yardX, FIELD_WIDTH, 0, W, H, losX);
+
+        ctx.strokeStyle = (y === 0 || y === 75) ? "#facc15" : "rgba(255, 255, 255, 0.65)";
+        ctx.lineWidth = (y === 0 || y === 75) ? 2.5 : 1.2;
+        ctx.beginPath();
+        ctx.moveTo(l0.x, l0.y);
+        ctx.lineTo(l1.x, l1.y);
+        ctx.stroke();
+
+        // 3D Pylon Cones at Sideline Cones
+        draw3DCone(yardX, 0, W, H, losX, "#f97316");
+        draw3DCone(yardX, FIELD_WIDTH, W, H, losX, "#f97316");
+      }
+
+      // Line of Scrimmage (LOS) in Scrimmage Zoom
+      if (isZoomed) {
+        const los0 = project3D(losX, 0, 0, W, H, losX);
+        const los1 = project3D(losX, FIELD_WIDTH, 0, W, H, losX);
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(los0.x, los0.y);
+        ctx.lineTo(los1.x, los1.y);
+        ctx.stroke();
+
+        // 7-Yard Rush Line
+        const rush0 = project3D(losX + 7, 0, 0, W, H, losX);
+        const rush1 = project3D(losX + 7, FIELD_WIDTH, 0, W, H, losX);
+        ctx.strokeStyle = "#fb923c";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(rush0.x, rush0.y);
+        ctx.lineTo(rush1.x, rush1.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Field Border
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(p00.x, p00.y);
+      ctx.lineTo(p10.x, p10.y);
+      ctx.lineTo(p11.x, p11.y);
+      ctx.lineTo(p01.x, p01.y);
+      ctx.closePath();
+      ctx.stroke();
+    }
+
+    /* 3D Ground Cone Pylon */
+    function draw3DCone(x, y, W, H, losX, color) {
+      const base = project3D(x, y, 0, W, H, losX);
+      const tip = project3D(x, y, 1.2, W, H, losX);
+      const radius = Math.max(3, base.scale * 0.35);
+
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.moveTo(base.x - radius, base.y);
+      ctx.lineTo(tip.x, tip.y);
+      ctx.lineTo(base.x + radius, base.y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    /* Draw 3D Cylinder Player with Hip Flags */
+    function drawPlayer3D(p, W, H, losX) {
+      const height = p.crouch ? 1.1 : 1.8;
+      const base = project3D(p.x, p.y, p.z || 0, W, H, losX);
+      const top = project3D(p.x, p.y, (p.z || 0) + height, W, H, losX);
+      const radius = Math.max(6, base.scale * 0.48);
+
+      // 1. Ground Drop Shadow
+      ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
+      ctx.beginPath();
+      ctx.ellipse(base.x, base.y, radius * 1.2, radius * 0.6, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 2. Base Highlight Ring if flagged/selected
+      if (p.highlight) {
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 2.5;
+        ctx.shadowColor = "#facc15";
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.ellipse(base.x, base.y, radius * 1.5, radius * 0.8, -0.2, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+      }
+
+      // 3. Cylinder Body
+      const isOffense = p.team === "O";
+      const mainColor = isOffense ? "#0284c7" : "#e11d48";
+      const darkColor = isOffense ? "#0369a1" : "#be123c";
+
+      const grad = ctx.createLinearGradient(base.x - radius, base.y, base.x + radius, base.y);
+      grad.addColorStop(0, darkColor);
+      grad.addColorStop(0.5, mainColor);
+      grad.addColorStop(1, darkColor);
+
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.moveTo(base.x - radius, base.y);
+      ctx.lineTo(top.x - radius, top.y);
+      ctx.lineTo(top.x + radius, top.y);
+      ctx.lineTo(base.x + radius, base.y);
+      ctx.closePath();
+      ctx.fill();
+
+      // 4. 3D Hanging Hip Flags
+      if (!p.flagMissing) {
+        const flagBaseL = project3D(p.x, p.y - 0.5, (p.z || 0) + height * 0.45, W, H, losX);
+        const flagTipL  = project3D(p.x, p.y - 0.7, (p.z || 0) + 0.1, W, H, losX);
+        ctx.strokeStyle = "#facc15";
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(flagBaseL.x, flagBaseL.y);
+        ctx.lineTo(flagTipL.x, flagTipL.y);
+        ctx.stroke();
+
+        const flagBaseR = project3D(p.x, p.y + 0.5, (p.z || 0) + height * 0.45, W, H, losX);
+        const flagTipR  = project3D(p.x, p.y + 0.7, (p.z || 0) + 0.1, W, H, losX);
+        ctx.beginPath();
+        ctx.moveTo(flagBaseR.x, flagBaseR.y);
+        ctx.lineTo(flagTipR.x, flagTipR.y);
+        ctx.stroke();
+      }
+
+      // 5. Cylinder Top Cap (Helmet)
+      ctx.fillStyle = isOffense ? "#38bdf8" : "#f87171";
+      ctx.beginPath();
+      ctx.ellipse(top.x, top.y, radius, radius * 0.5, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Jersey Number
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `bold ${Math.max(7, radius * 0.9)}px sans-serif`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(p.num || "", top.x, top.y);
+
+      // Role Label
+      if (p.role) {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 9px sans-serif";
+        ctx.fillText(p.role, top.x, top.y - 11);
+      }
+    }
+
+    /* Draw 3D Football with Height & Laces */
+    function drawBall3D(ball, W, H, losX) {
+      if (!ball) return;
+      const ground = project3D(ball.x, ball.y, 0, W, H, losX);
+      const air = project3D(ball.x, ball.y, ball.z || 0, W, H, losX);
+      const radius = Math.max(4, air.scale * 0.28);
+
+      // Drop Shadow on Turf
+      ctx.fillStyle = "rgba(0, 0, 0, 0.4)";
+      ctx.beginPath();
+      ctx.ellipse(ground.x, ground.y, radius * 1.1, radius * 0.5, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Altitude Guide Line if in flight
+      if ((ball.z || 0) > 0.4) {
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+        ctx.lineWidth = 1;
+        ctx.setLineDash([2, 2]);
+        ctx.beginPath();
+        ctx.moveTo(ground.x, ground.y);
+        ctx.lineTo(air.x, air.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Ball Body
+      ctx.save();
+      ctx.translate(air.x, air.y);
+      ctx.fillStyle = "#92400e";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, radius * 1.3, radius * 0.85, 0.4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // White Laces
+      ctx.strokeStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.moveTo(-2, 0);
+      ctx.lineTo(2, 0);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* Draw 3D Annotations (Depth Planes, 3D Rulers, Flags) */
+    function drawAnnotation3D(ann, W, H, losX) {
+      if (ann.type === "depth_plane") {
+        // Translucent 3D Depth Floor Plane
+        const p1 = project3D(ann.x1, ann.y1, 0, W, H, losX);
+        const p2 = project3D(ann.x2, ann.y1, 0, W, H, losX);
+        const p3 = project3D(ann.x2, ann.y2, 0, W, H, losX);
+        const p4 = project3D(ann.x1, ann.y2, 0, W, H, losX);
+
+        ctx.fillStyle = ann.color;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.lineTo(p3.x, p3.y);
+        ctx.lineTo(p4.x, p4.y);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = ann.border;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        const center = project3D((ann.x1 + ann.x2) / 2, (ann.y1 + ann.y2) / 2, 0, W, H, losX);
+        ctx.fillStyle = ann.border;
+        ctx.font = "bold 9px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(ann.text, center.x, center.y);
+
+      } else if (ann.type === "line3d") {
+        const top1 = project3D(ann.x, ann.y1, ann.height || 0, W, H, losX);
+        const top2 = project3D(ann.x, ann.y2, ann.height || 0, W, H, losX);
+
+        ctx.strokeStyle = ann.color || "#facc15";
+        ctx.lineWidth = 2;
+        if (ann.dashed) ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.moveTo(top1.x, top1.y);
+        ctx.lineTo(top2.x, top2.y);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        if (ann.text) {
+          ctx.fillStyle = ann.color || "#facc15";
+          ctx.font = "bold 10px sans-serif";
+          ctx.fillText(ann.text, top1.x, top1.y - 6);
+        }
+
+      } else if (ann.type === "ruler3d") {
+        const p1 = project3D(ann.x1, ann.y1, 0, W, H, losX);
+        const p2 = project3D(ann.x2, ann.y2, 0, W, H, losX);
+
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+
+        const mid = project3D((ann.x1 + ann.x2) / 2, (ann.y1 + ann.y2) / 2, 0.8, W, H, losX);
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "bold 10px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(ann.text, mid.x, mid.y);
+
+      } else if (ann.type === "flag3d") {
+        const pt = project3D(ann.x, ann.y, 2.5, W, H, losX);
+        ctx.fillStyle = "rgba(239, 68, 68, 0.95)";
+        ctx.font = "bold 10px sans-serif";
+        const width = ctx.measureText(`🚩 ${ann.text}`).width + 16;
+        ctx.fillRect(pt.x - width / 2, pt.y - 12, width, 22);
+        ctx.strokeStyle = "#ffffff";
+        ctx.strokeRect(pt.x - width / 2, pt.y - 12, width, 22);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(`🚩 ${ann.text}`, pt.x, pt.y);
+
+      } else if (ann.type === "badge3d") {
+        const pt = project3D(ann.x, ann.y, 2.2, W, H, losX);
+        ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+        ctx.font = "bold 10px sans-serif";
+        const width = ctx.measureText(ann.text).width + 16;
+        ctx.fillRect(pt.x - width / 2, pt.y - 10, width, 20);
+        ctx.strokeStyle = ann.color || "#38bdf8";
+        ctx.strokeRect(pt.x - width / 2, pt.y - 10, width, 20);
+
+        ctx.fillStyle = ann.color || "#38bdf8";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(ann.text, pt.x, pt.y);
+      }
+    }
+
+    /* Main 3D Render Loop */
+    function render(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = (timestamp - lastTimestamp) / 1000;
+      lastTimestamp = timestamp;
+
+      const rule = RULES_DATA[currentRuleIndex];
+      const duration = rule.duration || 6;
+
+      if (isPlaying) {
+        animTime += dt * playbackSpeed;
+        if (animTime > duration) animTime = 0;
+      }
+
+      // Slider update
+      document.getElementById("seekSlider").value = (animTime / duration) * 100;
+      document.getElementById("timeDisplay").textContent = `${animTime.toFixed(1)}s / ${duration.toFixed(1)}s`;
+
+      const W = canvas.width / (window.devicePixelRatio || 1);
+      const H = canvas.height / (window.devicePixelRatio || 1);
+      const losX = 40; // Scrimmage center line
+
+      // 1. Draw Field Slab & Markings
+      drawField3D(W, H, losX);
+
+      // 2. Compute Rule Animation Frame
+      const frame = rule.animate(animTime, losX);
+
+      // 3. Draw 3D Annotations (Floor depth planes first)
+      if (frame.annotations) {
+        frame.annotations.filter(a => a.type === "depth_plane").forEach(a => drawAnnotation3D(a, W, H, losX));
+      }
+
+      // 4. Depth-Sort Players & Ball (Painter's Algorithm for 3D realism)
+      const renderList = [];
+      if (frame.players) {
+        frame.players.forEach(p => renderList.push({ type: "player", data: p, sortKey: p.x * 0.3 + p.y * 0.9 }));
+      }
+      if (frame.ball) {
+        renderList.push({ type: "ball", data: frame.ball, sortKey: frame.ball.x * 0.3 + frame.ball.y * 0.9 });
+      }
+
+      renderList.sort((a, b) => a.sortKey - b.sortKey);
+
+      // 5. Draw 3D Entities
+      renderList.forEach(item => {
+        if (item.type === "player") drawPlayer3D(item.data, W, H, losX);
+        if (item.type === "ball") drawBall3D(item.data, W, H, losX);
+      });
+
+      // 6. Draw Remaining 3D Annotations (Lines, Rulers, Flags)
+      if (frame.annotations) {
+        frame.annotations.filter(a => a.type !== "depth_plane").forEach(a => drawAnnotation3D(a, W, H, losX));
+      }
+
+      if (frame.status) {
+        document.getElementById("panelStatus").textContent = frame.status;
+      }
+
+      requestAnimationFrame(render);
+    }
+
+    /* =========================================================================
+       UI BUILDER & HANDLERS
+       ========================================================================= */
+    function buildSidebar() {
+      const list = document.getElementById("rulesList");
+      list.innerHTML = "";
+
+      RULES_DATA.forEach((rule, idx) => {
+        const item = document.createElement("div");
+        item.className = `rule-item ${idx === currentRuleIndex ? "active" : ""}`;
+        item.dataset.index = idx;
+        item.dataset.cat = rule.cat;
+
+        item.innerHTML = `
+          <div class="rule-item-header">
+            <span class="rule-title">${rule.title}</span>
+            <span class="rule-tag ${rule.tagClass}">${rule.tag}</span>
+          </div>
+          <div class="rule-item-desc">${rule.text}</div>
+        `;
+
+        item.addEventListener("click", () => selectRule(idx));
+        list.appendChild(item);
+      });
+    }
+
+    function selectRule(index) {
+      currentRuleIndex = index;
+      animTime = 0;
+
+      const rule = RULES_DATA[index];
+      document.querySelectorAll(".rule-item").forEach((el, idx) => {
+        el.classList.toggle("active", idx === index);
+      });
+
+      document.getElementById("panelTitleText").textContent = rule.title;
+      document.getElementById("panelSource").textContent = `ADAL Rulebook: ${rule.source}`;
+      document.getElementById("panelText").textContent = rule.text;
+      document.getElementById("panelNoteText").textContent = rule.adalNote;
+      document.getElementById("panelPenalty").textContent = rule.penalty;
+      document.getElementById("panelCategory").textContent = rule.cat.toUpperCase();
+    }
+
+    // Category Tabs
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        document.querySelectorAll(".rule-item").forEach(item => {
+          item.style.display = (cat === "all" || item.dataset.cat === cat) ? "block" : "none";
+        });
+      });
+    });
+
+    // Search Box
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll(".rule-item").forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(q) ? "block" : "none";
+      });
+    });
+
+    // Playback Controls
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    playPauseBtn.addEventListener("click", () => {
+      isPlaying = !isPlaying;
+      playPauseBtn.textContent = isPlaying ? "⏸" : "▶";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => animTime = 0);
+
+    document.getElementById("seekSlider").addEventListener("input", (e) => {
+      const duration = RULES_DATA[currentRuleIndex].duration || 6;
+      animTime = (parseFloat(e.target.value) / 100) * duration;
+    });
+
+    document.getElementById("speedSelect").addEventListener("change", (e) => {
+      playbackSpeed = parseFloat(e.target.value);
+    });
+
+    // View Toggle: Defaults to Full Field View, clicks toggle to Scrimmage Zoom
+    const viewToggleBtn = document.getElementById("viewToggleBtn");
+    viewToggleBtn.addEventListener("click", () => {
+      isZoomed = !isZoomed;
+      viewToggleBtn.textContent = isZoomed ? "🔍 Scrimmage Zoom" : "🌐 Full Field View (Default)";
+      viewToggleBtn.classList.toggle("active", isZoomed);
+    });
+
+    // Dynamic Tilt
+    const tiltToggleBtn = document.getElementById("tiltToggleBtn");
+    tiltToggleBtn.addEventListener("click", () => {
+      pitchMultiplier = (pitchMultiplier === 1.0) ? 1.35 : 1.0;
+      tiltToggleBtn.classList.toggle("active", pitchMultiplier > 1.0);
+    });
+
+    /* Initialization */
+    resizeCanvas();
+    buildSidebar();
+    selectRule(0);
+    requestAnimationFrame(render);
+  </script>
+</body>
+</html>
