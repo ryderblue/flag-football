@@ -1,15 +1,24 @@
 # ADAL Girls Flag Football Interactive Simulator — Agent Handoff
 
 ## Project Overview
-This project is a standalone, client-side interactive web application designed to demonstrate the official ADAL Girls Flag Football rules through top-down 2D vector animations on a dynamic football canvas[cite: 1].
+This project is a standalone, client-side interactive web application designed to demonstrate the official ADAL Girls Flag Football rules through animated 2.5D isometric vector plays on a dynamic football canvas[cite: 1].
+
+---
+
+## Files
+| File | Role |
+| :--- | :--- |
+| `rules.html` | **Active version.** 2.5D isometric engine, bottom sheet UI, full gesture camera. `index.html` symlinks here. |
+| `gemini-code-1787080935664.html` | Original mobile-first top-down version. Kept unmodified for comparison. |
+| `gemini-code-1787080995449.html` | Original desktop-first top-down version. Kept unmodified. |
 
 ---
 
 ## Technical Stack & Architecture
 * **Frontend**: Vanilla HTML5, CSS3, ES6+ JavaScript.
-* **Rendering Engine**: HTML5 Canvas 2D API with high-DPI (Retina) scaling support.
+* **Rendering Engine**: HTML5 Canvas 2D API, used as a 2.5D axonometric renderer. Device pixel ratio is capped at 2.
 * **Dependencies**: None (zero third-party libraries or CDNs).
-* **Architecture Pattern**: Data-driven procedural animation loop using `requestAnimationFrame`, mapping real-field yard coordinates to screen pixels.
+* **Architecture Pattern**: Data-driven procedural animation loop using `requestAnimationFrame`, mapping real-field yard coordinates through a single camera into screen pixels.
 
 ---
 
@@ -18,13 +27,17 @@ This project is a standalone, client-side interactive web application designed t
   * Length: 75 yards playing field + two 10-yard end zones = 95 total field units[cite: 1].
   * Width: 40 yards[cite: 1].
   * Zones: Five 15-yard zones marked with first-down / goal lines and cone positions[cite: 1].
-* **Coordinate Mapping (`yardToScreen`)**:
-  * **Full Field Mode**: Displays the entire 95 × 40 yard field with end zones, 15-yard dividers, and sidelines[cite: 1].
-  * **Scrimmage Zoom Mode**: Centers and scales dynamically around the active Line of Scrimmage (LOS) and the 7-yard rush line[cite: 1].
+* **Camera**: One object (`cx`, `cy`, `yaw`, `tilt`, `scale`) drives all rendering.
+  * `project(x, y, z)` maps yards to screen and returns a `depth` key for painter's-algorithm sorting.
+  * At `tilt = 0` the projection collapses to a true top-down view, so there is no second render path. The Top-Down / Isometric control animates `tilt` to ~50 degrees and `yaw` to ~21 degrees.
+  * `unproject(sx, sy)` inverts onto the `z = 0` ground plane. `tilt` is clamped to 60 degrees so `cos(tilt)` cannot approach zero and destabilise it.
+  * `fitCamera` solves `scale` by projecting the field corners into the area left visible above the bottom sheet.
+* **View presets**: Scrimmage Zoom (follows the active line of scrimmage) and Full Field. Each rule picks its own default: rules about field geography set `view: "full"` (field dimensions, 30-yard placement, overtime progression) and the rest fall back to scrimmage zoom. Selecting a rule restores its preferred preset, so a one-off toggle does not follow you into the next rule.
+* **Render pipeline**: cached static field layer → turf-plane markings and annotations → motion trails → all ground shadows → depth-sorted entities → screen-space overlays.
 * **Visual Components**:
-  * Circular player tokens with team colors (Blue = Offense, Red = Defense), jersey numbers, position labels, and side flags[cite: 1].
-  * Football token with altitude-based shadow rendering.
-  * Vector overlays: 7-yard rush lines (dashed), 1-yard defensive cushions, 5-yard sideline boundaries, yardage brackets, yellow penalty flags, and referee decision badges[cite: 1].
+  * Extruded cylindrical player tokens with team colors (Blue = Offense, Red = Defense), gradient-lit side walls, jersey numbers on the cap, screen-space position labels, velcro flag belts, and ground shadows.
+  * Football with a real `z` altitude, a parabolic flight arc on passes, and a height-scaled ground shadow.
+  * Vector overlays: 7-yard rush lines (dashed), 1-yard defensive cushions, 5-yard sideline boundaries, yardage brackets, yellow penalty flags, and referee decision badges[cite: 1]. Cards are anchored with leader lines and nudged apart so they never overlap.
 
 ---
 
@@ -42,10 +55,40 @@ This project is a standalone, client-side interactive web application designed t
 ---
 
 ## UI Components & Controls
-* **Sidebar**: Real-time text search filter and category tab filtering (`All`, `Formation & Snap`, `Rushing & Blitz`, `Pass & Catch`, `Flags & Tackling`, `5-Yd`, `10-Yd`, `15-Yd`, `Overtime & Field`).
-* **Playback Controller**: Play/pause toggle, restart button, timeline seek slider, and variable playback speeds (0.5x, 1.0x, 1.5x, 2.0x).
-* **Viewport Toggles**: Scrimmage Zoom vs Full Field toggle, player motion path toggle.
+* **Sidebar**: Real-time text search filter and category tabs (`All`, `Field`, `Formation`, `Rushing`, `Pass`, `Flags`, `5-Yd`, `10-Yd`, `15-Yd`, `Overtime`). Search and category are ANDed in a single pass. The yardage tabs are derived from each rule's penalty text rather than hand-maintained.
+* **Playback Controller**: Play/pause toggle, previous/next rule, timeline seek slider, and a playback speed cycle (0.5x, 1.0x, 1.5x, 2.0x). Controls are 44px touch targets.
+* **Viewport Toggles**: Scrimmage Zoom vs Full Field, Top-Down vs Isometric, and player motion paths.
+* **Bottom Sheet**: The timeline and detail card live in a draggable sheet with peek / half / full snap points, so the field can own the screen. Camera framing re-solves whenever the sheet moves.
 * **Detail Card**: Shows the formal rule description, ADAL-specific notes, penalty yardage/consequences, and live step-by-step play commentary[cite: 1].
+
+---
+
+## Camera Gestures (iPhone)
+Assignments mirror Apple and Google Maps:
+
+| Gesture | Action |
+| :--- | :--- |
+| One finger drag | Pan. Computed in world space via `unproject`, so the yard under the finger stays pinned exactly. Carries release inertia. |
+| Two finger pinch | Zoom, anchored under the pinch midpoint. Clamped to 0.85x–4x the fit scale. |
+| Two finger twist | Orbit `yaw`, clamped to plus or minus 45 degrees. |
+| Two finger vertical drag | Adjust `tilt` (drag up to tip toward the horizon), clamped 0–60 degrees. |
+| Double tap | Reset to the active preset. |
+| Swipe on the rule panel | Previous / next rule (bound to the panel so it does not fight canvas panning). |
+
+Implementation notes:
+* Two-finger intent is latched once, and only after **both** fingers have moved. Browsers deliver a separate move event per finger, so deciding on the first event would misread every two-finger drag as a pinch or rotation.
+* Panning past the field edge applies rubber-band resistance and springs back on release.
+* Any manual camera change sets `cam.userAdjusted`, which suppresses auto-refit so the framing survives rule changes and animation loops. A Reset View control appears while it is set.
+* `setPointerCapture` is wrapped in try/catch; a capture failure must never abort gesture setup.
+* Safari's proprietary `gesturestart` / `gesturechange` / `gestureend` events are suppressed on the canvas, otherwise pinching zooms the whole page.
+
+---
+
+## Performance
+* The static field layer is baked to an offscreen canvas keyed on yaw/tilt/scale/size. Because the projection is affine in x and y, panning is a pure screen translation, so it re-blits the same bitmap at an offset within a 140px margin.
+* Pinch and orbit invalidate that cache, so the field drops to reduced fidelity mid-gesture and does one full-quality pass on release.
+* `requestAnimationFrame` stops entirely when the document is hidden, and when paused with a settled camera. Redraws are gated behind a `needsRedraw` flag.
+* `prefers-reduced-motion` snaps the camera instead of animating it.
 
 ---
 
@@ -60,3 +103,5 @@ This project is a standalone, client-side interactive web application designed t
    * Create an interactive module where an animated play runs, pauses at the moment of contact/infraction, and asks the user to choose the correct penalty call and yardage enforcement[cite: 1].
 4. **Audio Synthesis**:
    * Integrate the Web Audio API to produce programmatic whistle sound effects on dead balls and penalty flags.
+5. **Richer 3D Player Tokens**:
+   * The current tokens are extruded cylinders. Simple limb or jersey silhouettes, and orienting each token to face its direction of travel, would read better at scrimmage zoom.

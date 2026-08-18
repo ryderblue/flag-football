@@ -1,0 +1,2868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090e17" />
+  <title>ADAL Girls Flag Football — Isometric Rulebook</title>
+  <style>
+    :root {
+      --bg-dark: #090e17;
+      --bg-card: #111a2b;
+      --bg-card-hover: #1b263b;
+      --border-color: #223249;
+      --turf-green: #225936;
+      --turf-dark: #1b492c;
+      --accent-blue: #38bdf8;
+      --accent-orange: #fb923c;
+      --accent-yellow: #facc15;
+      --accent-red: #f87171;
+      --accent-purple: #c084fc;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --offense-color: #0284c7;
+      --defense-color: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* HEADER */
+    header {
+      background-color: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .badge-adal {
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      color: white;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 3px 6px;
+      border-radius: 5px;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    h1 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sub-brand {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-drawer-toggle {
+      display: none;
+      background: #1e293b;
+      color: #38bdf8;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* MAIN CONTAINER */
+    .app-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* DESKTOP / TABLET SIDEBAR */
+    .sidebar {
+      width: 360px;
+      background-color: var(--bg-card);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 30;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .search-box {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .search-input {
+      width: 100%;
+      background: #090e17;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: white;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 8px 14px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border-color);
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .category-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      background: none;
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--accent-blue);
+      color: #000;
+      font-weight: 700;
+      border-color: var(--accent-blue);
+    }
+
+    .rules-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 8px 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .rules-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .rules-list::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+
+    .rule-item {
+      padding: 9px 12px;
+      border-radius: 8px;
+      margin-bottom: 6px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .rule-item:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-color);
+    }
+
+    .rule-item.active {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: var(--accent-blue);
+    }
+
+    .rule-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 3px;
+    }
+
+    .rule-title {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .rule-tag {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .tag-5yd { background: #eab308; color: #000; }
+    .tag-10yd { background: #f97316; color: #000; }
+    .tag-15yd { background: #ef4444; color: #fff; }
+    .tag-rule { background: #3b82f6; color: #fff; }
+    .tag-ot { background: #a855f7; color: #fff; }
+
+    .rule-item-desc {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* MAIN STAGE */
+    .stage {
+      flex: 1;
+      background: #060a12;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* CANVAS AREA — fills the whole stage; the sheet floats above it */
+    .canvas-container {
+      position: absolute;
+      inset: 0;
+      background: #09121d;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      position: absolute;
+      inset: 0;
+      /* Pan/pinch must reach our handlers, not Safari's page scroller */
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+
+    /* VIEWPORT OVERLAY CONTROLS */
+    .viewport-controls {
+      position: absolute;
+      top: calc(8px + env(safe-area-inset-top));
+      right: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .ctrl-pill {
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 7px 12px;
+      font-size: 0.7rem;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+    }
+
+    .ctrl-pill.active {
+      background: var(--accent-blue);
+      color: #000;
+      font-weight: 700;
+      border-color: var(--accent-blue);
+    }
+
+    /* CAMERA RESET — only shown once the user has moved the camera */
+    .cam-reset {
+      position: absolute;
+      left: 8px;
+      top: calc(8px + env(safe-area-inset-top));
+      z-index: 10;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .cam-reset.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* =======================================================================
+       BOTTOM SHEET (timeline + rule detail)
+       Snap points are driven by --sheet-y, set from JS.
+       ======================================================================= */
+    .rule-sheet {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 15;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-color);
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      max-height: 88%;
+      transform: translateY(var(--sheet-y, 0px));
+      touch-action: none;
+    }
+
+    .rule-sheet.animating {
+      transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    .sheet-grabber {
+      padding: 8px 0 4px;
+      display: flex;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: grab;
+    }
+
+    .sheet-grabber::before {
+      content: "";
+      width: 40px;
+      height: 4px;
+      border-radius: 2px;
+      background: #3b4a63;
+    }
+
+    /* TIMELINE BAR — lives inside the sheet so controls are always reachable */
+    .timeline-container {
+      padding: 4px 14px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .playback-btn, .nav-rule-btn, .speed-btn {
+      background: var(--accent-blue);
+      border: none;
+      color: black;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .nav-rule-btn, .speed-btn {
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid var(--border-color);
+      font-size: 0.78rem;
+    }
+
+    .speed-btn {
+      border-radius: 22px;
+      width: auto;
+      min-width: 44px;
+      padding: 0 10px;
+      font-family: monospace;
+    }
+
+    .seek-slider {
+      flex: 1;
+      accent-color: var(--accent-blue);
+      height: 6px;
+      cursor: pointer;
+      min-width: 40px;
+    }
+
+    .time-badge {
+      font-family: monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      width: 42px;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    /* RULE DETAIL PANEL */
+    .rule-panel {
+      background: transparent;
+      padding: 4px 16px 12px;
+      padding-bottom: calc(12px + env(safe-area-inset-bottom));
+      display: flex;
+      gap: 16px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
+    }
+
+    .rule-info-main {
+      flex: 1.8;
+      min-width: 0;
+    }
+
+    .rule-header-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .rule-info-main h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rule-source {
+      font-size: 0.68rem;
+      color: var(--accent-blue);
+      font-family: monospace;
+      font-weight: normal;
+      flex-shrink: 0;
+    }
+
+    .rule-text {
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+
+    .rule-adal-note {
+      font-size: 0.74rem;
+      background: rgba(236, 72, 153, 0.1);
+      border-left: 3px solid #ec4899;
+      padding: 6px 8px;
+      border-radius: 0 6px 6px 0;
+      color: #fbcfe8;
+      line-height: 1.35;
+    }
+
+    .rule-info-meta {
+      flex: 1;
+      border-left: 1px solid var(--border-color);
+      padding-left: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 140px;
+    }
+
+    .meta-block {
+      margin-bottom: 4px;
+    }
+
+    .meta-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+      margin-bottom: 1px;
+    }
+
+    .meta-value {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .meta-penalty {
+      color: var(--accent-orange);
+    }
+
+    /* BACKDROP FOR MOBILE DRAWER */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(3px);
+      z-index: 25;
+    }
+
+    /* =========================================================================
+       IPHONE & MOBILE OPTIMIZATIONS (< 768px)
+       ========================================================================= */
+    @media (max-width: 768px) {
+      .btn-drawer-toggle {
+        display: flex;
+      }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 85%;
+        max-width: 320px;
+        transform: translateX(-100%);
+        box-shadow: 10px 0 30px rgba(0,0,0,0.8);
+      }
+
+      .sidebar.open {
+        transform: translateX(0);
+      }
+
+      .drawer-backdrop.open {
+        display: block;
+      }
+
+      .rule-panel {
+        flex-direction: column;
+        gap: 10px;
+        padding: 4px 14px 12px;
+        padding-bottom: calc(12px + env(safe-area-inset-bottom));
+      }
+
+      .rule-info-meta {
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+        padding-left: 0;
+        padding-top: 8px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .meta-block {
+        flex: 1;
+        min-width: 110px;
+      }
+    }
+
+    /* Landscape phones: the sheet would eat the whole screen, so cap it hard */
+    @media (max-height: 480px) and (orientation: landscape) {
+      .rule-sheet {
+        max-height: 62%;
+      }
+
+      .rule-panel {
+        flex-direction: row;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .rule-sheet.animating {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <span class="badge-adal">ADAL</span>
+      <div class="brand-text">
+        <h1>Girls Flag Football</h1>
+        <div class="sub-brand">2025-2026 Interactive Rules</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="btn-drawer-toggle" id="drawerOpenBtn" title="Open Rule Menu">
+        📖 Rules (<span id="ruleCountBadge">18</span>)
+      </button>
+    </div>
+  </header>
+
+  <!-- APP CONTAINER -->
+  <div class="app-container">
+    
+    <!-- MOBILE DRAWER BACKDROP -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <!-- SIDEBAR / RULE SELECTOR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="search-box">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search rules, formation, fouls..." />
+      </div>
+
+      <div class="category-tabs" id="categoryTabs">
+        <button class="cat-btn active" data-cat="all">All</button>
+        <button class="cat-btn" data-cat="field">Field</button>
+        <button class="cat-btn" data-cat="formation">Formation</button>
+        <button class="cat-btn" data-cat="rush">Rushing</button>
+        <button class="cat-btn" data-cat="pass">Pass</button>
+        <button class="cat-btn" data-cat="flags">Flags</button>
+        <button class="cat-btn" data-cat="5yd">5-Yd</button>
+        <button class="cat-btn" data-cat="10yd">10-Yd</button>
+        <button class="cat-btn" data-cat="15yd">15-Yd</button>
+        <button class="cat-btn" data-cat="ot">Overtime</button>
+      </div>
+
+      <div class="rules-list" id="rulesList">
+        <!-- Rendered via JS -->
+      </div>
+    </aside>
+
+    <!-- MAIN SIMULATOR STAGE -->
+    <main class="stage" id="stage">
+      <!-- 2.5D ISOMETRIC VECTOR CANVAS -->
+      <div class="canvas-container" id="canvasContainer">
+        <canvas id="fieldCanvas"></canvas>
+
+        <button class="ctrl-pill cam-reset" id="camResetBtn" title="Reset camera">⟲ Reset View</button>
+
+        <div class="viewport-controls">
+          <button class="ctrl-pill active" id="viewToggleBtn">🔍 Scrimmage</button>
+          <button class="ctrl-pill" id="tiltToggleBtn">⬔ Isometric</button>
+          <button class="ctrl-pill" id="pathToggleBtn">〜 Paths</button>
+        </div>
+      </div>
+
+      <!-- BOTTOM SHEET: TIMELINE + RULE DETAIL -->
+      <section class="rule-sheet" id="ruleSheet">
+        <div class="sheet-grabber" id="sheetGrabber" role="button" aria-label="Resize rule panel" tabindex="0"></div>
+
+        <!-- TIMELINE & TOUCH CONTROLS -->
+        <div class="timeline-container">
+          <button class="nav-rule-btn" id="prevRuleBtn" title="Previous Rule">◀</button>
+          <button class="playback-btn" id="playPauseBtn" title="Play/Pause">▶</button>
+          <button class="nav-rule-btn" id="nextRuleBtn" title="Next Rule">▶</button>
+          <input type="range" id="seekSlider" class="seek-slider" min="0" max="100" step="0.1" value="0" aria-label="Seek animation" />
+          <button class="speed-btn" id="speedBtn" title="Playback speed">1.0x</button>
+          <span class="time-badge" id="timeDisplay">0.0s</span>
+        </div>
+
+        <!-- RULE DETAIL CARD -->
+        <div class="rule-panel" id="rulePanel">
+          <div class="rule-info-main">
+            <div class="rule-header-row">
+              <h2 id="panelTitle">
+                <span id="panelTitleText">Rule Name</span>
+              </h2>
+              <span class="rule-source" id="panelSource"></span>
+            </div>
+            <p class="rule-text" id="panelText">Rule description text...</p>
+            <div class="rule-adal-note" id="panelAdalNote">
+              <strong>ADAL Rule Specifics:</strong> <span id="panelNoteText">Specific note</span>
+            </div>
+          </div>
+
+          <div class="rule-info-meta">
+            <div class="meta-block">
+              <div class="meta-label">Penalty / Consequence</div>
+              <div class="meta-value meta-penalty" id="panelPenalty">None</div>
+            </div>
+            <div class="meta-block">
+              <div class="meta-label">Live Action Callout</div>
+              <div class="meta-value" id="panelStatus" style="font-family: monospace; font-size: 0.74rem; color: var(--accent-blue);">
+                Active Simulation
+              </div>
+            </div>
+            <div class="meta-block">
+              <div class="meta-label">Category</div>
+              <div class="meta-value" id="panelCategory">Formation</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <script>
+    /* =========================================================================
+       RULES DATABASE (ADAL GIRLS FLAG FOOTBALL)
+       ========================================================================= */
+    const RULES_DATA = [
+      {
+        id: "field-dimensions",
+        title: "Field Dimensions & 15-Yd Zones",
+        cat: "field",
+        tag: "LAYOUT",
+        tagClass: "tag-rule",
+        source: "PLAYING FIELD Rules 1-5[cite: 1]",
+        text: "The playing field is 75 yards long and 40 yards wide with two 10-yard end zones and five 15-yard zones. Each line is a first down or goal line. Cones mark the 15 and 30-yard markers.",
+        adalNote: "ADAL fields are partitioned into 15-yard zones. Team Area is between 15-yard markers and >2 yards from sideline.",
+        penalty: "Field Specification",
+        duration: 6,
+        view: "full",
+        animate: (t, ctx, W, H, scale, losX) => {
+          return {
+            status: "Full 75x40 yd field with five 15-yd zones, end zones, and sideline cone pylons[cite: 1].",
+            players: [],
+            ball: null,
+            annotations: [
+              { type: "measure", x: 20, y1: 10, y2: 25, text: "15-YD ZONE 1", horizontal: true, color: "#facc15" },
+              { type: "measure", x: 20, y1: 25, y2: 40, text: "15-YD ZONE 2", horizontal: true, color: "#facc15" },
+              { type: "measure", x: 20, y1: 40, y2: 55, text: "15-YD ZONE 3", horizontal: true, color: "#facc15" }
+            ]
+          };
+        }
+      },
+      {
+        id: "snapping-rule",
+        title: "Snapping & 2-Yard QB Minimum Depth",
+        cat: "formation",
+        tag: "SNAP",
+        tagClass: "tag-rule",
+        source: "SNAPPING Rules 1-4[cite: 1]",
+        text: "Center snaps ball from ground to quarterback. The ball must be received by a player whose feet are at least 2 yards behind the line of scrimmage (under-center direct snaps are illegal).",
+        adalNote: "Receiver of the snap is designated as the QB for that play. Shotgun alignment is mandatory (≥2 yards back).",
+        penalty: "5 Yards (Illegal Snap / Procedure)",
+        duration: 6,
+        animate: (t, ctx, W, H, scale, losX) => {
+          const offX = losX;
+          const isFlying = t >= 1.5 && t < 3.5;
+          const isCaught = t >= 3.5;
+          let ballX = offX;
+          let ballZ = 0;
+
+          if (isFlying) {
+            const p = (t - 1.5) / 2.0;
+            ballX = offX - p * 3.5;
+            ballZ = arc(p, 0.9);
+          } else if (isCaught) {
+            ballX = offX - 3.5;
+            ballZ = 1.0;
+          }
+
+          const status = !isFlying && !isCaught
+            ? "Center sets ball on ground; QB set 3.5 yards back (≥2 yds required)[cite: 1]"
+            : (isFlying ? "Ball snapped cleanly through air to shotgun QB[cite: 1]" : "QB secures snap ≥2 yds behind LOS; declared QB for play[cite: 1]");
+
+          const players = [
+            { x: offX, y: 20, role: "C", team: "O", num: "50" },
+            { x: offX - 3.5, y: 20, role: "QB", team: "O", num: "10", highlight: true },
+            { x: offX, y: 12, role: "WR", team: "O", num: "1" },
+            { x: offX, y: 28, role: "WR", team: "O", num: "8" },
+            { x: offX + 7.5, y: 20, role: "RUSH", team: "D", num: "99" }
+          ];
+
+          return {
+            status,
+            players,
+            ball: { x: ballX, y: 20, z: ballZ },
+            annotations: [
+              { type: "zone_box", x1: offX - 2, x2: offX, y1: 10, y2: 30, text: "ILLEGAL (<2 YDS)", color: "rgba(239, 68, 68, 0.25)", border: "#ef4444" },
+              { type: "measure", x: 16, y1: offX - 3.5, y2: offX, text: "3.5 YDS DEPTH (MIN 2 YDS)", horizontal: true, color: "#38bdf8" }
+            ]
+          };
+        }
+      },
+      {
+        id: "offense-formation-7",
+        title: "7-Player Formation (4 on Line, 3 Backfield)",
+        cat: "formation",
+        tag: "FORMATION",
+        tagClass: "tag-rule",
+        source: "OFFENSE FORMATION Rules 1-3[cite: 1]",
+        text: "7 players per team: 4 must line up on the line of scrimmage (LOS) and up to 3 in the backfield. Maximum of 3 players allowed behind or off the LOS prior to snap.",
+        adalNote: "Teams can play with a minimum of 5 players. Max 3 in backfield.",
+        penalty: "5 Yards (Illegal Formation)",
+        duration: 6,
+        animate: (t, ctx, W, H, scale, losX) => {
+          const offX = losX;
+          const players = [
+            // 4 on LOS
+            { x: offX, y: 10, role: "WR", team: "O", num: "1" },
+            { x: offX, y: 16, role: "TE", team: "O", num: "80" },
+            { x: offX, y: 20, role: "C",  team: "O", num: "50" },
+            { x: offX, y: 30, role: "WR", team: "O", num: "88" },
+            // 3 backfield
+            { x: offX - 3.5, y: 20, role: "QB", team: "O", num: "10" },
+            { x: offX - 4.5, y: 15, role: "RB", team: "O", num: "24" },
+            { x: offX - 2.5, y: 25, role: "SB", team: "O", num: "15" },
+            // Defense
+            { x: offX + 1.5, y: 10, role: "CB", team: "D", num: "21" },
+            { x: offX + 7.5, y: 20, role: "RUSH", team: "D", num: "99" },
+            { x: offX + 1.5, y: 30, role: "CB", team: "D", num: "22" }
+          ];
+
+          return {
+            status: "4 Offense players set on LOS; exactly 3 in backfield (Legal formation)[cite: 1].",
+            players,
+            ball: { x: offX, y: 20 },
+            annotations: [
+              { type: "measure", x: offX, y1: 8, y2: 32, text: "4 ON LINE (LOS)", color: "#38bdf8" }
+            ]
+          };
+        }
+      },
+      {
+        id: "legal-motion",
+        title: "Legal Motion (1 Player Lateral / Backwards)",
+        cat: "formation",
+        tag: "MOTION",
+        tagClass: "tag-rule",
+        source: "OFFENSE FORMATION Rule 4[cite: 1]",
+        text: "Only ONE player off the line of scrimmage is allowed to be moving at the snap, and only laterally or backwards (never towards the line of scrimmage).",
+        adalNote: "Moving towards the line of scrimmage before the snap is an Illegal Motion foul.",
+        penalty: "5 Yards (Illegal Motion)",
+        duration: 7,
+        animate: (t, ctx, W, H, scale, losX) => {
+          const offX = losX;
+          const p = Math.min(1, t / 4);
+          const motionY = 27 - p * 12;
+          const isSnapped = t > 4;
+
+          const players = [
+            { x: offX, y: 12, role: "WR", team: "O", num: "1" },
+            { x: offX, y: 20, role: "C",  team: "O", num: "50" },
+            { x: offX, y: 28, role: "WR", team: "O", num: "88" },
+            { x: offX - 3.5, y: 20, role: "QB", team: "O", num: "10" },
+            { x: offX - 2.5, y: motionY, role: "MOTION", team: "O", num: "15", highlight: true }
+          ];
+
+          return {
+            status: t < 4 ? "Slot player in legal lateral motion across backfield[cite: 1]" : "Ball snapped cleanly while motion runs parallel to LOS[cite: 1]",
+            players,
+            ball: isSnapped ? { x: offX - 3.5, y: 20, z: 1.0 } : { x: offX, y: 20, z: 0 },
+            annotations: [
+              { type: "measure", x: offX - 2.5, y1: 27, y2: 15, text: "LEGAL LATERAL MOTION", color: "#38bdf8" }
+            ]
+          };
+        }
+      },
+      {
+        id: "sideline-buffer",
+        title: "Sideline 5-Yard Buffer at Snap",
+        cat: "formation",
+        tag: "5 YDS",
+        tagClass: "tag-5yd",
+        source: "OFFENSE FORMATION Rule 5[cite: 1]",
+        text: "All offensive players must be at least 5 yards from the sidelines at the snap of the ball.",
+        adalNote: "Enforces safe spacing on standard 40-yard wide fields.",
+        penalty: "5 Yards (Illegal Formation)",
+        duration: 6,
+        animate: (t, ctx, W, H, scale, losX) => {
+          const offX = losX;
+          const players = [
+            { x: offX, y: 6, role: "WR", team: "O", num: "1", highlight: true }, // 6 yds from top
+            { x: offX, y: 20, role: "C",  team: "O", num: "50" },
+            { x: offX, y: 34, role: "WR", team: "O", num: "88", highlight: true }, // 6 yds from bottom
+            { x: offX - 3.5, y: 20, role: "QB", team: "O", num: "10" }
+          ];
+
+          return {
+            status: "Wide receivers aligned at least 5 yards inside both sidelines[cite: 1].",
+            players,
+            ball: { x: offX, y: 20 },
+            annotations: [
+              { type: "measure", x: offX, y1: 0, y2: 6, text: "≥5 YDS BUFFER", color: "#38bdf8" },
+              { type: "measure", x: offX, y1: 34, y2: 40, text: "≥5 YDS BUFFER", color: "#38bdf8" }
+            ]
+          };
+        }
+      },
+      {
+        id: "defensive-7yd-rush",
+        title: "Defensive 7-Yard Rush & Max 2 Rushers",
+        cat: "rush",
+        tag: "RUSH",
+        tagClass: "tag-rule",
+        source: "DEFENSE RUSHING Rules 1-5[cite: 1]",
+        text: "Any defender can rush if lined up at least 7 yards behind the line of scrimmage at the snap. Maximum 2 rushers. No running starts allowed on defense.",
+        adalNote: "Defenders within 7 yards cannot cross LOS until a handoff or pass occurs.",
+        penalty: "5 Yards (Illegal Rush)",
+        duration: 7,
+        animate: (t, ctx, W, H, scale, losX) => {
+          const offX = losX;
+          const p = Math.min(1, Math.max(0, (t - 1.5) / 4));
+          const r1X = (offX + 7.5) - p * 8.5;
+          const r2X = (offX + 7.5) - p * 7.5;
+
+          const players = [
+            { x: offX, y: 20, role: "C", team: "O", num: "50" },
+            { x: offX - 3.5, y: 20, role: "QB", team: "O", num: "10" },
+            { x: r1X, y: 18, role: "RUSH 1", team: "D", num: "99", highlight: true },
+            { x: r2X, y: 22, role: "RUSH 2", team: "D", num: "55", highlight: true },
+            { x: offX + 2, y: 12, role: "CB (Held)", team: "D", num: "24" }
+          ];
+
+          return {
+            status: t < 1.5 ? "2 Rushers set behind 7-Yard Line with stationary stance[cite: 1]" : "2 Rushers sprinting into backfield from 7 yards depth[cite: 1]",
+            players,
+            ball: { x: offX - 3.5, y: 20, z: 1.0 },
+            annotations: [
+              { type: "measure", x: offX + 7, y1: 8, y2: 32, text: "7-YD RUSH LINE", color: "#fb923c" }
+            ]
+          };
+        }
+      },
+      {
+        id: "qb-run-rule",
+        title: "Quarterback Run Rule (1 Run Per Series)",
+        cat: "rush",
+        tag: "QB RUN",
+        tagClass: "tag-rule",
+        source: "PASSING & RUSHING Rules 2, 4, 5[cite: 1]",
+        text: "The Quarterback can run the ball ONCE per series of downs. If the defense blitzes/rushes, the QB may run without using their 1 allowed run.",
+        adalNote: "Illegal QB run (running a second unprovoked time) is penalized 5 yards and loss of down.",
+        penalty: "5 Yards + Loss of Down (Illegal QB Run)",
+        duration: 7,
+        animate: (t, ctx, W, H, scale, losX) => {
+          const offX = losX;
+          const p = Math.min(1, Math.max(0, (t - 1.5) / 4));
+          const qbX = (offX - 3.5) + p * 10;
+          const qbY = 20 - Math.sin(p * Math.PI) * 4;
+
+          const players = [
+            { x: offX, y: 20, role: "C", team: "O", num: "50" },
+            { x: qbX, y: qbY, role: "QB", team: "O", num: "10", highlight: true }
+          ];
+
+          return {
+            status: t < 1.5 ? "QB checks field (Has 1 designated run available)[cite: 1]" : "QB scrambles past LOS (Designated QB run used)[cite: 1]",
+            players,
+            ball: { x: qbX, y: qbY, z: 1.0 },
+            annotations: [
+              { type: "badge", x: qbX, y: qbY - 3, text: "QB RUN USED (1/1)", color: "#facc15" }
+            ]
+          };
+        }
+      },
+      {
+        id: "blitz-frees-qb-run",
+        title: "Defensive Blitz Frees QB Run",
+        cat: "rush",
+        tag: "BLITZ",
+        tagClass: "tag-rule",
+        source: "PASSING & RUSHING Rule 5[cite: 1]",
+        text: "If the defense blitzes or rushes a defensive player at the quarterback, the quarterback may run without it counting as their one run per series of downs.",
+        adalNote: "Enables QB scrambles against heavy rushers without expending quota.",
+        penalty: "Rule Allowance (Free Scramble)",
+        duration: 7,
+        animate: (t, ctx, W, H, scale, losX) => {
+          const offX = losX;
+          const p = Math.min(1, Math.max(0, (t - 1.5) / 4.5));
+          const rusherX = (offX + 7.5) - p * 9;
+          const qbX = (offX - 3.5) + p * 11;
+          const qbY = 20 + p * 5;
+
+          const players = [
+            { x: offX, y: 20, role: "C", team: "O", num: "50" },
+            { x: qbX, y: qbY, role: "QB", team: "O", num: "10", highlight: true },
+            { x: rusherX, y: 19, role: "BLITZ", team: "D", num: "99", highlight: true }
+          ];
+
+          return {
+            status: t < 1.5 ? "Defender prepares rush from 7 yards[cite: 1]" : "Blitz triggered! QB evades rusher & runs free (Run count NOT used)[cite: 1]",
+            players,
+            ball: { x: qbX, y: qbY, z: 1.0 },
+            annotations: [
+              { type: "badge", x: qbX, y: qbY - 3, text: "FREE RUN (BLITZ TRIGGERED)", color: "#34d399" }
+            ]
+          };
+        }
+      },
+      {
+        id: "free-release-no-bump",
+        title: "Free Release / No Bump-and-Run",
+        cat: "pass",
+        tag: "PASS DEF",
+        tagClass: "tag-rule",
+        source: "PASS DEFENSE Rule 1[cite: 1]",
+        text: "Receivers are allowed free release from the line of scrimmage. Defenders cannot make contact, jam, or play bump-and-run coverage.",
+        adalNote: "Defenders must maintain at least a 1-yard cushion off LOS at the snap.",
+        penalty: "10 Yards (Illegal Contact / Defensive Holding)",
+        duration: 7,
+        animate: (t, ctx, W, H, scale, losX) => {
+          const offX = losX;
+          const p = Math.min(1, Math.max(0, (t - 1.5) / 4));
+          const wrX = offX + p * 12;
+          const cbX = (offX + 3) + p * 11.5;
+
+          // Pass is released once the receiver has cleared the jam window.
+          const throwStart = 3.4;
+          const throwEnd = 5.0;
+          const tp = Math.min(1, Math.max(0, (t - throwStart) / (throwEnd - throwStart)));
+          const isThrown = t >= throwStart;
+          const catchX = offX + 12;
+          const ball = isThrown
+            ? { x: lerp(offX - 3.5, catchX, tp), y: lerp(20, 12, tp), z: arc(tp, 3.2) }
+            : { x: offX - 3.5, y: 20, z: 1.0 };
+
+          const players = [
+            { x: wrX, y: 12, role: "WR", team: "O", num: "88", highlight: true },
+            { x: cbX, y: 13.5, role: "CB", team: "D", num: "24", highlight: true },
+            { x: offX - 3.5, y: 20, role: "QB", team: "O", num: "10" }
+          ];
+
+          return {
+            status: t < 1.5
+              ? "Defender maintains legal 1+ yard cushion off LOS[cite: 1]"
+              : (isThrown ? "Ball delivered to freely released receiver — no contact permitted[cite: 1]" : "Receiver runs route freely with zero bump/jam contact[cite: 1]"),
+            players,
+            ball,
+            annotations: [
+              { type: "measure", x: 12, y1: offX, y2: offX + 3, text: "FREE RELEASE ZONE", horizontal: true, color: "#34d399" }
+            ]
+          };
+        }
+      },
+      {
+        id: "no-blocking-screens",
+        title: "No Blocking or Moving Screens",
+        cat: "10yd",
+        tag: "10 YDS",
+        tagClass: "tag-10yd",
+        source: "GAME PLAY RULES 1 & PENALTIES Sec 2[cite: 1]",
+        text: "NO BLOCKING OR MOVING SCREENS ALLOWED AT ANY TIME. Offensive players cannot initiate contact or run interference to shield the ball carrier.",
+        adalNote: "Strictly enforced downfield and at the line of scrimmage.",
+        penalty: "10 Yards (Illegal Blocking / Screen)",
+        duration: 7,
+        animate: (t, ctx, W, H, scale, losX) => {
+          const offX = losX;
+          const p = Math.min(1, Math.max(0, (t - 1.5) / 4));
+          const isFoul = t > 3.2;
+          const rbX = offX + p * 9;
+          const blkX = offX + 5;
+          const defX = offX + 6;
+
+          const players = [
+            { x: rbX, y: 18, role: "RB", team: "O", num: "24" },
+            { x: blkX, y: 22, role: "BLOCKER", team: "O", num: "80", highlight: isFoul },
+            { x: defX, y: 22.5, role: "DEFENDER", team: "D", num: "52", highlight: isFoul }
+          ];
+
+          return {
+            status: !isFoul ? "Runner advances downfield[cite: 1]" : "FOUL! Teammate steps in to block/screen defender — 10-Yard Penalty![cite: 1]",
+            players,
+            ball: { x: rbX, y: 18, z: 1.0 },
+            annotations: isFoul ? [
+              { type: "flag", x: blkX, y: 22, text: "ILLEGAL BLOCK / SCREEN (-10 YDS)" }
+            ] : []
+          };
+        }
+      },
+      {
+        id: "flag-guarding",
+        title: "Flag Guarding Violation",
+        cat: "10yd",
+        tag: "10 YDS",
+        tagClass: "tag-10yd",
+        source: "PENALTIES Sec 2 (10 Yard Penalties)[cite: 1]",
+        text: "The ball carrier may not swat, push, or use hands/arms/ball to obstruct a defender from grabbing their flag belt.",
+        adalNote: "Includes stiff arming, batting hands down, or holding flags.",
+        penalty: "10 Yards + Loss of Down (Flag Guarding)",
+        duration: 7,
+        animate: (t, ctx, W, H, scale, losX) => {
+          const offX = losX;
+          const p = Math.min(1, Math.max(0, (t - 1.5) / 4));
+          const isGuarding = t > 3.2;
+          const rbX = offX + p * 8;
+          const defX = rbX + 1.2;
+
+          const players = [
+            { x: rbX, y: 20, role: "RUNNER", team: "O", num: "24", highlight: isGuarding },
+            { x: defX, y: 20.5, role: "DEFENDER", team: "D", num: "33", highlight: isGuarding }
+          ];
+
+          return {
+            status: !isGuarding ? "Defender closes in to pull runner's flag[cite: 1]" : "FOUL! Runner swats defender's hands away (Flag Guarding)![cite: 1]",
+            players,
+            ball: { x: rbX, y: 19.5, z: 1.0 },
+            annotations: isGuarding ? [
+              { type: "flag", x: rbX, y: 20, text: "FLAG GUARDING (-10 YDS & LOSS OF DOWN)" }
+            ] : []
+          };
+        }
+      },
+      {
+        id: "clean-flag-pull",
+        title: "Legal De-Flagging vs Tackling/Holding",
+        cat: "flags",
+        tag: "DEFENSE",
+        tagClass: "tag-rule",
+        source: "DEFENSIVE DE-FLAGGING Rule 1[cite: 1]",
+        text: "The defender must make a play at the flags. Holding, tackling, or intentionally stripping the ball from the runner is strictly illegal.",
+        adalNote: "Holding a runner while reaching for a flag carries a 15-yard unsportsmanlike penalty.",
+        penalty: "15 Yards (Tackling / Holding Carrier)",
+        duration: 7,
+        animate: (t, ctx, W, H, scale, losX) => {
+          const offX = losX;
+          const p = Math.min(1, Math.max(0, (t - 1.5) / 4));
+          const isPulled = t > 3.5;
+          const runnerX = offX + Math.min(p, 0.6) * 8;
+
+          const players = [
+            { x: runnerX, y: 20, role: "RUNNER", team: "O", num: "12", flagMissing: isPulled },
+            { x: runnerX + 0.8, y: 20.5, role: "DEFENDER", team: "D", num: "28", highlight: isPulled }
+          ];
+
+          return {
+            status: !isPulled ? "Defender tracks hip level for velcro flag[cite: 1]" : "FLAG PULLED! Play whistled dead at spot of de-flagging[cite: 1]",
+            players,
+            ball: { x: runnerX, y: 20, z: 1.0 },
+            annotations: isPulled ? [
+              { type: "badge", x: runnerX, y: 16.5, text: "DE-FLAGGED! BALL DEAD", color: "#34d399" }
+            ] : []
+          };
+        }
+      },
+      {
+        id: "fumbles-dead-ball",
+        title: "Fumbles & Loose Balls Are Dead on Ground",
+        cat: "flags",
+        tag: "FUMBLE",
+        tagClass: "tag-rule",
+        source: "FUMBLES Rules 1-5[cite: 1]",
+        text: "All fumbles and loose balls that touch the ground are immediately DEAD and unplayable. Marked where the fumble slipped/dropped, not where it rolled.",
+        adalNote: "A fumble dropped in the offense's own end zone results in a Safety (2 points).",
+        penalty: "Dead Ball at Spot of Fumble",
+        duration: 7,
+        animate: (t, ctx, W, H, scale, losX) => {
+          const offX = losX;
+          const isFumbled = t > 2.5;
+          const isGrounded = t > 4.0;
+          const runnerX = offX + Math.min(t / 2.5, 1) * 5;
+          const fumbleX = offX + 5;
+          const ballX = isGrounded ? fumbleX + 1.5 : (isFumbled ? fumbleX + (t - 2.5) * 0.8 : runnerX);
+          // Ball drops from carrying height to the turf over the 1.5s of the fumble.
+          const ballZ = isGrounded ? 0 : (isFumbled ? Math.max(0, 1.0 - ((t - 2.5) / 1.5) * 1.0) : 1.0);
+
+          const players = [
+            { x: runnerX + (isFumbled ? 1.5 : 0), y: 20, role: "RUNNER", team: "O", num: "24" }
+          ];
+
+          return {
+            status: !isFumbled ? "Ball carrier running with possession[cite: 1]" : (isGrounded ? "BALL HITS TURF: Dead immediately at spot of release![cite: 1]" : "Ball slipping in midair...[cite: 1]"),
+            players,
+            ball: { x: ballX, y: 20.5, z: ballZ },
+            annotations: isGrounded ? [
+              { type: "badge", x: fumbleX, y: 16.5, text: "DEAD BALL AT SPOT OF DROP", color: "#f87171" }
+            ] : []
+          };
+        }
+      },
+      {
+        id: "roughing-the-passer",
+        title: "Roughing the Passer / Arm Contact",
+        cat: "10yd",
+        tag: "10 YDS",
+        tagClass: "tag-10yd",
+        source: "DEFENSE RUSHING Rule 4; PENALTIES Sec 2[cite: 1]",
+        text: "Rushers must avoid hitting the QB's arm, even during and after the follow-through throwing motion. Automatic first down awarded.",
+        adalNote: "Defenders must target the flags; hitting the throwing arm is strictly penalized.",
+        penalty: "10 Yards + Automatic First Down",
+        duration: 7,
+        animate: (t, ctx, W, H, scale, losX) => {
+          const offX = losX;
+          const isThrow = t > 2.2;
+          const isContact = t > 3.0;
+          const rusherX = (offX + 7) - Math.min(t / 3.0, 1) * 10;
+          const ballX = isThrow ? (offX - 3.5) + (t - 2.2) * 5 : (offX - 3.5);
+          // Contact on the arm kills the throw, so the ball wobbles down instead of arcing.
+          const throwP = Math.min(1, Math.max(0, (t - 2.2) / 3.0));
+          const ballZ = isThrow ? (isContact ? Math.max(0, 2.2 - (t - 3.0) * 3.0) : arc(throwP, 3.0) + 1.0) : 1.0;
+
+          const players = [
+            { x: offX - 3.5, y: 20, role: "QB", team: "O", num: "10", highlight: isContact },
+            { x: isContact ? offX - 3.0 : rusherX, y: 20, role: "RUSHER", team: "D", num: "99", highlight: isContact }
+          ];
+
+          return {
+            status: !isContact ? "QB releases pass as rusher approaches[cite: 1]" : "FOUL! Rusher swats QB's throwing arm — Roughing Passer![cite: 1]",
+            players,
+            ball: { x: ballX, y: 18, z: ballZ },
+            annotations: isContact ? [
+              { type: "flag", x: offX - 3.5, y: 20, text: "ROUGHING PASSER (-10 YDS & AUTO 1ST)" }
+            ] : []
+          };
+        }
+      },
+      {
+        id: "pass-interference",
+        title: "Defensive Pass Interference (DPI)",
+        cat: "10yd",
+        tag: "10 YDS",
+        tagClass: "tag-10yd",
+        source: "PENALTIES Sec 2 (10 Yard Penalties)[cite: 1]",
+        text: "Defenders cannot play through the receiver or initiate body contact to disrupt a catch. Automatic first down awarded.",
+        adalNote: "Receivers have full right to the ball in flight without defensive interference.",
+        penalty: "10 Yards + Automatic First Down (DPI)",
+        duration: 7,
+        animate: (t, ctx, W, H, scale, losX) => {
+          const offX = losX;
+          const targetX = offX + 14;
+          const isThrown = t > 1.5;
+          const isFoul = t > 4.0;
+          const throwP = Math.min(1, Math.max(0, (t - 1.5) / 3.5));
+          const ballX = isThrown ? (offX - 3.5) + throwP * 17.5 : (offX - 3.5);
+          const ballY = isThrown ? lerp(20, 15, Math.min(1, throwP * 1.4)) : 20;
+          const ballZ = isThrown ? arc(throwP, 4.5) + 1.0 : 1.0;
+
+          const players = [
+            { x: offX - 3.5, y: 20, role: "QB", team: "O", num: "10" },
+            { x: targetX, y: 15, role: "WR", team: "O", num: "1", highlight: isFoul },
+            { x: isFoul ? targetX + 0.3 : targetX + 2.5, y: 15.2, role: "CB", team: "D", num: "21", highlight: isFoul }
+          ];
+
+          return {
+            status: !isFoul ? "Pass in flight towards downfield receiver[cite: 1]" : "FOUL! Defender cuts into receiver path before ball arrives (DPI)![cite: 1]",
+            players,
+            ball: { x: ballX, y: ballY, z: ballZ },
+            annotations: isFoul ? [
+              { type: "flag", x: targetX, y: 15, text: "DEFENSIVE PASS INTERFERENCE (DPI)" }
+            ] : []
+          };
+        }
+      },
+      {
+        id: "charging-penalty",
+        title: "Charging into Set Defender",
+        cat: "15yd",
+        tag: "15 YDS",
+        tagClass: "tag-15yd",
+        source: "PENALTIES Sec 3 (15 Yard Penalties)[cite: 1]",
+        text: "Charging is defined as when a defensive player has established set feet and the ball carrier charges directly into them rather than attempting to avoid contact.",
+        adalNote: "15-yard unsportsmanlike penalty enforced from the spot of the foul.",
+        penalty: "15 Yards from Spot (Unsportsmanlike Conduct)",
+        duration: 7,
+        animate: (t, ctx, W, H, scale, losX) => {
+          const offX = losX;
+          const p = Math.min(1, Math.max(0, (t - 1.5) / 3.5));
+          const isCollide = t > 3.5;
+          const runnerX = offX + p * 6;
+          const defX = offX + 6;
+
+          const players = [
+            { x: runnerX, y: 20, role: "RUNNER", team: "O", num: "34", highlight: isCollide },
+            { x: defX, y: 20, role: "SET DEF", team: "D", num: "55", highlight: isCollide }
+          ];
+
+          return {
+            status: !isCollide ? "Defender establishes set feet in lane[cite: 1]" : "COLLISION! Runner lowers shoulder into set defender — 15-Yard Charging Foul![cite: 1]",
+            players,
+            ball: { x: runnerX, y: 20, z: 1.0 },
+            annotations: isCollide ? [
+              { type: "flag", x: defX, y: 20, text: "CHARGING (-15 YDS FROM SPOT)" }
+            ] : [
+              { type: "badge", x: defX, y: 16.5, text: "DEFENDER FEET SET", color: "#38bdf8" }
+            ]
+          };
+        }
+      },
+      {
+        id: "kickoff-touchdown-placement",
+        title: "No Kickoffs / 30-Yard Line Placement",
+        cat: "ot",
+        tag: "PLACEMENT",
+        tagClass: "tag-rule",
+        source: "BALL PLACEMENT Rules 1-4[cite: 1]",
+        text: "There are NO KICKOFFS and NO PUNTS. At the start of halves, after touchdowns, safeties, or touchbacks, ball is placed at the offense's 30-yard line.",
+        adalNote: "On 4th down, declaring a punt awards the opponent possession at their 30-yard line without a kick.",
+        penalty: "Standard Ball Placement Procedure",
+        duration: 6,
+        losX: 40,
+        view: "full",
+        animate: (t, ctx, W, H, scale, losX) => {
+          const players = [
+            { x: 40, y: 20, role: "C", team: "O", num: "50" }, // 30 yd line (10 EZ + 30)
+            { x: 36.5, y: 20, role: "QB", team: "O", num: "10" }
+          ];
+
+          return {
+            status: "Possession begins at 30-Yard Line (No dangerous kickoffs)[cite: 1].",
+            players,
+            focusX: 40,
+            ball: { x: 40, y: 20, z: 0 },
+            annotations: [
+              { type: "measure", x: 40, y1: 8, y2: 32, text: "30-YD POSSESSION START", color: "#facc15" }
+            ]
+          };
+        }
+      },
+      {
+        id: "overtime-system",
+        title: "Playoff Overtime Progression (1st, 2nd, 3rd OT)",
+        cat: "ot",
+        tag: "OVERTIME",
+        tagClass: "tag-ot",
+        source: "OVERTIME (Playoffs only) Rules 1-6[cite: 1]",
+        text: "1st OT begins at 30-yd line (4 downs). 2nd OT begins at 15-yd line (4 downs). 3rd+ OT begins at 8-yd line with only ONE play to score.",
+        adalNote: "Each team receives 1 timeout per OT period. Both teams get equal possessions.",
+        penalty: "Playoff Tiebreaker Format",
+        duration: 9,
+        losX: 55,
+        view: "full",
+        animate: (t, ctx, W, H, scale, losX) => {
+          let otSpot = 30;
+          let otLabel = "1st OT: 30-YD LINE (4 Downs to score)[cite: 1]";
+          if (t >= 3 && t < 6) {
+            otSpot = 15;
+            otLabel = "2nd OT: 15-YD LINE (4 Downs to score)[cite: 1]";
+          } else if (t >= 6) {
+            otSpot = 8;
+            otLabel = "3rd+ OT: 8-YD LINE (1 PLAY ONLY TO SCORE)[cite: 1]";
+          }
+
+          const targetX = 85 - otSpot;
+          const players = [
+            { x: targetX, y: 20, role: "C", team: "O", num: "50" },
+            { x: targetX - 3.5, y: 20, role: "QB", team: "O", num: "10" }
+          ];
+
+          return {
+            status: `Current Playoff Overtime: ${otLabel}`,
+            players,
+            // Each OT period sits at a different yard line, so the zoom camera has to follow.
+            focusX: targetX,
+            ball: { x: targetX, y: 20, z: 0 },
+            annotations: [
+              { type: "measure", x: targetX, y1: 8, y2: 32, text: otLabel, color: "#c084fc" }
+            ]
+          };
+        }
+      }
+    ];
+
+    /* =========================================================================
+       2.5D AXONOMETRIC GRAPHICS ENGINE
+
+       A single camera (yaw / tilt / scale / center) drives everything. At
+       tilt = 0 the projection collapses to the original flat top-down view,
+       so there is no separate 2D code path to keep in sync.
+       ========================================================================= */
+    const canvas = document.getElementById("fieldCanvas");
+    const ctx = canvas.getContext("2d");
+    const container = document.getElementById("canvasContainer");
+
+    // DOM refs are resolved up front because the camera's framing maths needs
+    // the sheet's geometry from its very first call.
+    const ruleSheet = document.getElementById("ruleSheet");
+    const sheetGrabber = document.getElementById("sheetGrabber");
+    const rulePanel = document.getElementById("rulePanel");
+    const seekSlider = document.getElementById("seekSlider");
+    const timeDisplay = document.getElementById("timeDisplay");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const speedBtn = document.getElementById("speedBtn");
+    const viewToggleBtn = document.getElementById("viewToggleBtn");
+    const tiltToggleBtn = document.getElementById("tiltToggleBtn");
+    const pathToggleBtn = document.getElementById("pathToggleBtn");
+    const camResetBtn = document.getElementById("camResetBtn");
+
+    // Static field geometry is baked here and blitted, so a pan costs one drawImage.
+    const fieldLayer = document.createElement("canvas");
+    const fctx = fieldLayer.getContext("2d");
+
+    const TOTAL_LENGTH = 95; // 10 yd EZ + 75 yd field + 10 yd EZ[cite: 1]
+    const FIELD_WIDTH = 40;  // 40 yards wide[cite: 1]
+    const EZ_LENGTH = 10;    // 10 yards end zones[cite: 1]
+
+    const PLAYER_HEIGHT = 1.9;        // yards of extrusion for a player token
+    const PLAYER_RADIUS = 0.85;       // yards
+    // Steeper than true isometric (35.26 deg) because the extra depth
+    // compression makes the extruded tokens read as noticeably more solid.
+    const ISO_TILT = 0.87;            // ~50 deg
+    const ISO_YAW = 0.36;             // ~21 deg; a full 45 would swing this
+                                      // 95x40 field diagonally and waste the screen
+    const MAX_TILT = Math.PI / 3;     // 60 deg; keeps cos(tilt) >= 0.5 so unproject stays stable
+    const MAX_YAW = Math.PI / 4;      // +/- 45 deg
+    const LAYER_MARGIN = 140;         // px of slack baked around the viewport for panning
+    const ZOOM_WINDOW = 26;           // yards visible in scrimmage zoom
+
+    let W = 0, H = 0, dpr = 1;
+    // Screen point the camera centre maps to. Pulled up from the canvas centre
+    // so the action sits in the strip left visible above the bottom sheet.
+    let viewCX = 0, viewCY = 0;
+
+    const cam = {
+      cx: TOTAL_LENGTH / 2,
+      cy: FIELD_WIDTH / 2,
+      yaw: 0,
+      tilt: 0,
+      scale: 8,
+      userAdjusted: false
+    };
+
+    // Smoothed targets for preset moves; direct gestures write cam and sync these.
+    const camTarget = { cx: cam.cx, cy: cam.cy, yaw: 0, tilt: 0, scale: 8 };
+
+    let baseFitScale = 8;   // scale that fits the current region; the zoom-out floor
+    let isZoomed = true;    // scrimmage zoom is the default framing
+    let tiltOn = false;
+    let showPaths = false;
+    let currentRuleIndex = 0;
+    let isPlaying = true;
+    let animTime = 0;
+    let playbackSpeed = 1.0;
+    let focusX = 45;        // yard line the zoom camera tracks
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    /* ---------- small math helpers (used by the rule animations too) ---------- */
+    function lerp(a, b, p) { return a + (b - a) * p; }
+    function clamp(v, lo, hi) { return v < lo ? lo : (v > hi ? hi : v); }
+    // Parabolic flight path peaking at `peak` yards, p in 0..1.
+    function arc(p, peak) { return 4 * peak * p * (1 - p); }
+
+    /* ---------- projection ---------- */
+    function project(x, y, z = 0) {
+      const dx = x - cam.cx, dy = y - cam.cy;
+      const cy_ = Math.cos(cam.yaw), sy_ = Math.sin(cam.yaw);
+      const rx = dx * cy_ - dy * sy_;
+      const ry = dx * sy_ + dy * cy_;
+      return {
+        sx: viewCX + rx * cam.scale,
+        sy: viewCY + ry * cam.scale * Math.cos(cam.tilt) - z * cam.scale * Math.sin(cam.tilt),
+        depth: ry
+      };
+    }
+
+    // Offset in yards, from the camera centre, of a screen point on the ground plane.
+    function screenOffsetToWorld(sx, sy) {
+      const rx = (sx - viewCX) / cam.scale;
+      const ry = (sy - viewCY) / (cam.scale * Math.cos(cam.tilt));
+      const cy_ = Math.cos(cam.yaw), sy_ = Math.sin(cam.yaw);
+      return { x: rx * cy_ + ry * sy_, y: -rx * sy_ + ry * cy_ };
+    }
+
+    function unproject(sx, sy) {
+      const o = screenOffsetToWorld(sx, sy);
+      return { x: cam.cx + o.x, y: cam.cy + o.y };
+    }
+
+    // Move the camera so `world` lands exactly under screen point (sx, sy).
+    // This is what makes pan track the finger and pinch stay anchored.
+    function pinWorldToScreen(world, sx, sy) {
+      const o = screenOffsetToWorld(sx, sy);
+      cam.cx = world.x - o.x;
+      cam.cy = world.y - o.y;
+    }
+
+    /* ---------- framing ---------- */
+    // The sheet covers the lower part of the stage, so fit into what is actually visible.
+    function visibleBox() {
+      const stageRect = container.getBoundingClientRect();
+      const sheetRect = ruleSheet ? ruleSheet.getBoundingClientRect() : null;
+      let bottom = H;
+      if (sheetRect && sheetRect.height > 0) {
+        bottom = clamp(sheetRect.top - stageRect.top, H * 0.35, H);
+      }
+      const pad = 18;
+      return { x: pad, y: pad, w: Math.max(40, W - pad * 2), h: Math.max(40, bottom - pad * 2) };
+    }
+
+    function updateViewCenter() {
+      const box = visibleBox();
+      viewCX = box.x + box.w / 2;
+      viewCY = box.y + box.h / 2;
+      invalidateFieldLayer();
+    }
+
+    // Sample a rule's whole animation once to find the area its play actually
+    // covers. A fixed window around the line of scrimmage is not enough: routes
+    // like the DPI pass finish 14 yards downfield and would run off screen.
+    function ruleRegion(rule) {
+      if (rule._region) return rule._region;
+
+      const losX = rule.losX || 45;
+      const duration = rule.duration || 6;
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+
+      for (let i = 0; i <= 40; i++) {
+        const frame = rule.animate((i / 40) * duration, ctx, W, H, 1, losX) || {};
+        const pts = [...(frame.players || [])];
+        if (frame.ball) pts.push(frame.ball);
+        pts.forEach(p => {
+          minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
+          minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
+        });
+      }
+
+      // Rules with no tokens (the field overview) just frame the scrimmage area.
+      if (!isFinite(minX)) { minX = maxX = losX; minY = maxY = FIELD_WIDTH / 2; }
+
+      const pad = 5;
+      minX -= pad; maxX += pad; minY -= pad; maxY += pad;
+
+      let cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+      let w = Math.max(maxX - minX, ZOOM_WINDOW);
+      let h = Math.max(maxY - minY, ZOOM_WINDOW * 0.7);
+
+      rule._region = { cx, cy, w, h };
+      return rule._region;
+    }
+
+    // Rules about field geography (zones, ball placement, OT progression) only read
+    // correctly against the whole field; everything else is a play worth zooming into.
+    function prefersZoom(rule) {
+      return rule.view !== "full";
+    }
+
+    function regionForView() {
+      if (!isZoomed) {
+        return { cx: TOTAL_LENGTH / 2, cy: FIELD_WIDTH / 2, w: TOTAL_LENGTH, h: FIELD_WIDTH };
+      }
+      return ruleRegion(RULES_DATA[currentRuleIndex]);
+    }
+
+    // Solve the scale that makes `region` fit the visible box at the current yaw/tilt.
+    function scaleToFit(region, tilt, yaw) {
+      const box = visibleBox();
+      const cy_ = Math.cos(yaw), sy_ = Math.sin(yaw);
+      const hw = region.w / 2, hh = region.h / 2;
+      let maxX = 0, maxY = 0;
+      for (const [ox, oy] of [[-hw, -hh], [hw, -hh], [hw, hh], [-hw, hh]]) {
+        maxX = Math.max(maxX, Math.abs(ox * cy_ - oy * sy_));
+        maxY = Math.max(maxY, Math.abs((ox * sy_ + oy * cy_) * Math.cos(tilt)));
+      }
+      // Leave headroom for extruded tokens and lofted passes.
+      maxY += (PLAYER_HEIGHT + 3) * Math.sin(tilt) * 0.5;
+      return Math.min(box.w / (maxX * 2), box.h / (maxY * 2));
+    }
+
+    function fitCamera(opts = {}) {
+      const region = regionForView();
+      const tilt = opts.useTarget ? camTarget.tilt : cam.tilt;
+      const yaw = opts.useTarget ? camTarget.yaw : cam.yaw;
+      baseFitScale = scaleToFit(region, tilt, yaw);
+
+      camTarget.cx = region.cx;
+      camTarget.cy = region.cy;
+      camTarget.scale = baseFitScale;
+
+      if (opts.immediate) {
+        cam.cx = camTarget.cx;
+        cam.cy = camTarget.cy;
+        cam.scale = camTarget.scale;
+      }
+      cam.userAdjusted = false;
+      updateResetBtn();
+      requestRedraw();
+    }
+
+    /* ---------- canvas sizing ---------- */
+    function resizeCanvas() {
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w <= 0 || h <= 0) return;
+
+      // 3x screens do not visibly help an already-antialiased vector scene and
+      // triple the fill cost, so cap at 2.
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = w;
+      H = h;
+
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+
+      fieldLayer.width = Math.floor((w + LAYER_MARGIN * 2) * dpr);
+      fieldLayer.height = Math.floor((h + LAYER_MARGIN * 2) * dpr);
+
+      updateViewCenter();
+      // Resize genuinely changes what fits, so re-fit even if the user had panned.
+      const wasAdjusted = cam.userAdjusted;
+      baseFitScale = scaleToFit(regionForView(), cam.tilt, cam.yaw);
+      if (!wasAdjusted) fitCamera({ immediate: true });
+      requestRedraw();
+    }
+
+    if (typeof ResizeObserver !== "undefined") {
+      new ResizeObserver(resizeCanvas).observe(container);
+    } else {
+      window.addEventListener("resize", resizeCanvas);
+    }
+    window.addEventListener("orientationchange", () => setTimeout(resizeCanvas, 250));
+
+    /* =========================================================================
+       STATIC FIELD LAYER
+
+       Everything fixed in world space (turf, stripes, end zones, zone lines,
+       cones, perimeter wall) is baked once per yaw/tilt/scale. Because project()
+       is affine in x and y, changing the camera centre only translates the
+       result, so a pan re-blits the same bitmap at an offset.
+       ========================================================================= */
+    let layerKey = null;
+    let layerBakeCx = 0, layerBakeCy = 0;
+
+    function invalidateFieldLayer() { layerKey = null; }
+
+    function fieldLayerKey(quality) {
+      return [cam.yaw.toFixed(4), cam.tilt.toFixed(4), cam.scale.toFixed(3), W, H, viewCY.toFixed(1), quality].join("|");
+    }
+
+    // Path a closed polygon of world-space points onto the given context.
+    function worldPoly(g, pts, offX, offY) {
+      g.beginPath();
+      pts.forEach((p, i) => {
+        const s = project(p[0], p[1], p[2] || 0);
+        if (i === 0) g.moveTo(s.sx + offX, s.sy + offY);
+        else g.lineTo(s.sx + offX, s.sy + offY);
+      });
+      g.closePath();
+    }
+
+    function bakeFieldLayer(quality) {
+      const off = LAYER_MARGIN;
+      fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fctx.clearRect(0, 0, fieldLayer.width / dpr, fieldLayer.height / dpr);
+
+      const detailed = quality === "full";
+      const wallH = 0.55; // yards of turf lip, only visible once tilted
+
+      // Perimeter wall along the two far edges, drawn before the deck so the
+      // deck's own edge lands on top of it.
+      if (cam.tilt > 0.05) {
+        fctx.fillStyle = "#0f2a19";
+        worldPoly(fctx, [[0, 0], [TOTAL_LENGTH, 0], [TOTAL_LENGTH, 0, -wallH], [0, 0, -wallH]], off, off);
+        fctx.fill();
+        fctx.fillStyle = "#0b2013";
+        worldPoly(fctx, [[0, 0], [0, FIELD_WIDTH], [0, FIELD_WIDTH, -wallH], [0, 0, -wallH]], off, off);
+        fctx.fill();
+        fctx.fillStyle = "#132f1d";
+        worldPoly(fctx, [[0, FIELD_WIDTH], [TOTAL_LENGTH, FIELD_WIDTH], [TOTAL_LENGTH, FIELD_WIDTH, -wallH], [0, FIELD_WIDTH, -wallH]], off, off);
+        fctx.fill();
+        fctx.fillStyle = "#0f2a19";
+        worldPoly(fctx, [[TOTAL_LENGTH, 0], [TOTAL_LENGTH, FIELD_WIDTH], [TOTAL_LENGTH, FIELD_WIDTH, -wallH], [TOTAL_LENGTH, 0, -wallH]], off, off);
+        fctx.fill();
+      }
+
+      // Turf deck
+      fctx.fillStyle = "#1f4a2c";
+      worldPoly(fctx, [[0, 0], [TOTAL_LENGTH, 0], [TOTAL_LENGTH, FIELD_WIDTH], [0, FIELD_WIDTH]], off, off);
+      fctx.fill();
+
+      // 5-yard mow stripes
+      if (detailed) {
+        for (let i = 0; i < TOTAL_LENGTH; i += 5) {
+          const w = Math.min(5, TOTAL_LENGTH - i);
+          fctx.fillStyle = (Math.floor(i / 5) % 2 === 0) ? "#1f4a2c" : "#245532";
+          worldPoly(fctx, [[i, 0], [i + w, 0], [i + w, FIELD_WIDTH], [i, FIELD_WIDTH]], off, off);
+          fctx.fill();
+        }
+      }
+
+      // End zones (10 yards each)[cite: 1]
+      fctx.fillStyle = "#1e293b";
+      worldPoly(fctx, [[0, 0], [EZ_LENGTH, 0], [EZ_LENGTH, FIELD_WIDTH], [0, FIELD_WIDTH]], off, off);
+      fctx.fill();
+      worldPoly(fctx, [[TOTAL_LENGTH - EZ_LENGTH, 0], [TOTAL_LENGTH, 0], [TOTAL_LENGTH, FIELD_WIDTH], [TOTAL_LENGTH - EZ_LENGTH, FIELD_WIDTH]], off, off);
+      fctx.fill();
+
+      if (detailed) {
+        fctx.fillStyle = "rgba(255,255,255,0.22)";
+        fctx.font = `bold ${clamp(cam.scale * 1.1, 8, 20)}px sans-serif`;
+        fctx.textAlign = "center";
+        fctx.textBaseline = "middle";
+        [5, TOTAL_LENGTH - 5].forEach(ex => {
+          const s = project(ex, FIELD_WIDTH / 2);
+          fctx.fillText("END ZONE", s.sx + off, s.sy + off);
+        });
+      }
+
+      // 15-yard zone lines; 0 and 75 are the goal lines[cite: 1]
+      for (let y = 0; y <= 75; y += 15) {
+        const wx = y + EZ_LENGTH;
+        const a = project(wx, 0), b = project(wx, FIELD_WIDTH);
+        const isGoal = (y === 0 || y === 75);
+        fctx.strokeStyle = isGoal ? "#facc15" : "rgba(255,255,255,0.65)";
+        fctx.lineWidth = isGoal ? 2.5 : 1.2;
+        fctx.beginPath();
+        fctx.moveTo(a.sx + off, a.sy + off);
+        fctx.lineTo(b.sx + off, b.sy + off);
+        fctx.stroke();
+
+        if (detailed) {
+          fctx.fillStyle = "#facc15";
+          fctx.font = `bold ${clamp(cam.scale * 0.9, 8, 15)}px monospace`;
+          fctx.textAlign = "center";
+          fctx.textBaseline = "bottom";
+          fctx.fillText(`${y}Y`, a.sx + off, a.sy + off - 4);
+
+          // Sideline cones as actual 3D cones[cite: 1]
+          drawCone(fctx, wx, 0, off);
+          drawCone(fctx, wx, FIELD_WIDTH, off);
+        }
+      }
+
+      // Sideline boundary
+      fctx.strokeStyle = "#ffffff";
+      fctx.lineWidth = 2;
+      worldPoly(fctx, [[0, 0], [TOTAL_LENGTH, 0], [TOTAL_LENGTH, FIELD_WIDTH], [0, FIELD_WIDTH]], off, off);
+      fctx.stroke();
+
+      layerKey = fieldLayerKey(quality);
+      layerBakeCx = cam.cx;
+      layerBakeCy = cam.cy;
+    }
+
+    function drawCone(g, x, y, off) {
+      const h = 0.75;
+      const base = project(x, y, 0);
+      const tip = project(x, y, h);
+      const r = 0.32 * cam.scale;
+      g.fillStyle = "#c2410c";
+      g.beginPath();
+      g.ellipse(base.sx + off, base.sy + off, r, r * Math.cos(cam.tilt), 0, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = "#fb923c";
+      g.beginPath();
+      g.moveTo(base.sx + off - r, base.sy + off);
+      g.lineTo(tip.sx + off, tip.sy + off);
+      g.lineTo(base.sx + off + r, base.sy + off);
+      g.closePath();
+      g.fill();
+    }
+
+    // Screen-space translation between the baked centre and the live centre.
+    function layerOffset() {
+      const dxw = layerBakeCx - cam.cx;
+      const dyw = layerBakeCy - cam.cy;
+      const cy_ = Math.cos(cam.yaw), sy_ = Math.sin(cam.yaw);
+      const rx = dxw * cy_ - dyw * sy_;
+      const ry = dxw * sy_ + dyw * cy_;
+      return { x: rx * cam.scale, y: ry * cam.scale * Math.cos(cam.tilt) };
+    }
+
+    function drawFieldLayer() {
+      const quality = gestureRebuildsLayer() ? "fast" : "full";
+      let offset = layerKey === fieldLayerKey(quality) ? layerOffset() : null;
+
+      // Re-bake when the camera changed shape, or when a pan has run past the
+      // margin baked into the layer.
+      if (!offset || Math.abs(offset.x) > LAYER_MARGIN || Math.abs(offset.y) > LAYER_MARGIN) {
+        bakeFieldLayer(quality);
+        offset = layerOffset();
+      }
+
+      ctx.drawImage(
+        fieldLayer,
+        -LAYER_MARGIN + offset.x,
+        -LAYER_MARGIN + offset.y,
+        fieldLayer.width / dpr,
+        fieldLayer.height / dpr
+      );
+    }
+
+    /* Per-frame turf markings that depend on the live line of scrimmage. */
+    function drawScrimmageMarkings(losX) {
+      const stripe = (x1, x2, fill) => {
+        ctx.fillStyle = fill;
+        worldPoly(ctx, [[x1, 0], [x2, 0], [x2, FIELD_WIDTH], [x1, FIELD_WIDTH]], 0, 0);
+        ctx.fill();
+      };
+      const line = (x, stroke, width, dash) => {
+        const a = project(x, 0), b = project(x, FIELD_WIDTH);
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = width;
+        ctx.setLineDash(dash || []);
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      };
+      const lateral = (y, stroke, dash) => {
+        const a = project(losX - 30, y), b = project(losX + 30, y);
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash(dash || []);
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      };
+
+      // 1-yard defensive cushion[cite: 1]
+      stripe(losX, losX + 1, "rgba(248, 113, 113, 0.14)");
+      // 5-yard sideline buffer[cite: 1]
+      lateral(5, "rgba(56, 189, 248, 0.3)", [4, 4]);
+      lateral(FIELD_WIDTH - 5, "rgba(56, 189, 248, 0.3)", [4, 4]);
+      // Line of scrimmage and the 7-yard rush line[cite: 1]
+      line(losX, "#38bdf8", 3);
+      line(losX + 7, "#fb923c", 2, [6, 6]);
+
+      pushLabel(project(losX, 1.5), "LOS", "#38bdf8");
+      pushLabel(project(losX + 7, 1.5), "7-YD RUSH", "#fb923c");
+    }
+
+    /* =========================================================================
+       ENTITIES
+       ========================================================================= */
+
+    // Gradients are reused by translating the context to the token's base, so
+    // the same object works for every player on the same team at a given height.
+    const gradientCache = new Map();
+    function bodyGradient(team, hPx) {
+      const key = `${team}|${Math.round(hPx / 4) * 4}`;
+      let grad = gradientCache.get(key);
+      if (!grad) {
+        const light = team === "O" ? "#38bdf8" : "#fca5a5";
+        const mid = team === "O" ? "#0284c7" : "#ef4444";
+        const dark = team === "O" ? "#014a75" : "#8f1d1d";
+        grad = ctx.createLinearGradient(0, -hPx, 0, 0);
+        grad.addColorStop(0, light);
+        grad.addColorStop(0.45, mid);
+        grad.addColorStop(1, dark);
+        gradientCache.set(key, grad);
+      }
+      return grad;
+    }
+
+    // A soft ellipse on the turf; grows and fades as the object rises.
+    function drawGroundShadow(x, y, z, rYards) {
+      const base = project(x, y, 0);
+      const lift = clamp(z / 6, 0, 1);
+      const r = rYards * cam.scale * (1 + lift * 0.8);
+      ctx.fillStyle = `rgba(0, 0, 0, ${0.34 * (1 - lift * 0.65)})`;
+      ctx.beginPath();
+      ctx.ellipse(base.sx, base.sy, r, r * Math.cos(cam.tilt) * 0.85, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    function drawPlayer(p) {
+      const base = project(p.x, p.y, 0);
+      const top = project(p.x, p.y, PLAYER_HEIGHT);
+      const rx = PLAYER_RADIUS * cam.scale;
+      const ry = rx * Math.cos(cam.tilt);
+      const bodyH = base.sy - top.sy; // 0 when flat, so the token degrades to a disc
+
+      // Highlight ring sits on the turf so it reads as a light pool, and avoids
+      // shadowBlur which is disproportionately slow on iOS.
+      if (p.highlight) {
+        const pulse = 0.55 + 0.45 * Math.sin(animTime * 6);
+        ctx.strokeStyle = `rgba(250, 204, 21, ${0.5 + pulse * 0.5})`;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.ellipse(base.sx, base.sy, rx + 6, (rx + 6) * Math.cos(cam.tilt), 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.save();
+      ctx.translate(base.sx, base.sy);
+
+      if (bodyH > 0.5) {
+        // Side wall: front half of the base ellipse, up the left edge, back
+        // across the cap, closing along the right edge.
+        ctx.beginPath();
+        ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI);
+        ctx.lineTo(-rx, -bodyH);
+        ctx.ellipse(0, -bodyH, rx, ry, 0, Math.PI, 0, true);
+        ctx.closePath();
+        ctx.fillStyle = bodyGradient(p.team, bodyH);
+        ctx.fill();
+      }
+
+      // Cap (or the whole token when flat)
+      ctx.beginPath();
+      ctx.ellipse(0, -bodyH, rx, ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = p.team === "O" ? "#0ea5e9" : "#f87171";
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      // Velcro flag belt on both hips[cite: 1]
+      if (!p.flagMissing) {
+        const beltY = -bodyH * 0.5;
+        const tabH = Math.max(3, bodyH * 0.18);
+        const tabW = Math.max(3, rx * 0.34);
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(-rx - tabW * 0.4, beltY - tabH / 2, tabW, tabH);
+        ctx.fillRect(rx - tabW * 0.6, beltY - tabH / 2, tabW, tabH);
+      }
+
+      // Jersey number on the cap, only while it is big enough to read
+      if (rx >= 9) {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `bold ${clamp(rx * 0.9, 8, 16)}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(p.num || "", 0, -bodyH);
+      }
+
+      ctx.restore();
+
+      if (p.role) pushLabel(top, p.role, "#e2e8f0", -8);
+    }
+
+    function drawBall(ball) {
+      const z = ball.z || 0;
+      const pt = project(ball.x, ball.y, z);
+      const r = clamp(cam.scale * 0.22, 3.5, 11);
+
+      ctx.save();
+      ctx.translate(pt.sx, pt.sy);
+      // Spin the long axis while airborne so the flight reads as a real pass.
+      ctx.rotate(z > 0.2 ? Math.sin(animTime * 4) * 0.5 - 0.3 : 0.3);
+      ctx.fillStyle = "#92400e";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, r * 1.35, r * 0.8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.45, 0);
+      ctx.lineTo(r * 0.45, 0);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       ANNOTATIONS
+
+       Geometry projects onto the turf plane; all text is collected and drawn
+       upright in screen space afterwards so it is never sheared or rotated.
+       ========================================================================= */
+    let overlayQueue = [];
+
+    function pushLabel(pt, text, color, dy) {
+      overlayQueue.push({ kind: "label", sx: pt.sx, sy: pt.sy + (dy || 0), text, color });
+    }
+
+    // Convert a measure annotation's loose schema into world endpoints.
+    function measureEnds(ann) {
+      return ann.horizontal
+        ? [[ann.y1, ann.x], [ann.y2, ann.x]]
+        : [[ann.x, ann.y1], [ann.x, ann.y2]];
+    }
+
+    function drawTurfAnnotation(ann) {
+      if (ann.type === "measure") {
+        const [e1, e2] = measureEnds(ann);
+        const a = project(e1[0], e1[1]);
+        const b = project(e2[0], e2[1]);
+        const color = ann.color || "#38bdf8";
+
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+
+        // End caps perpendicular to the run of the line, in screen space.
+        const len = Math.hypot(b.sx - a.sx, b.sy - a.sy) || 1;
+        const nx = -(b.sy - a.sy) / len * 5;
+        const ny = (b.sx - a.sx) / len * 5;
+        ctx.beginPath();
+        ctx.moveTo(a.sx - nx, a.sy - ny); ctx.lineTo(a.sx + nx, a.sy + ny);
+        ctx.moveTo(b.sx - nx, b.sy - ny); ctx.lineTo(b.sx + nx, b.sy + ny);
+        ctx.stroke();
+
+        pushLabel({ sx: (a.sx + b.sx) / 2, sy: (a.sy + b.sy) / 2 }, ann.text, color, -8);
+
+      } else if (ann.type === "zone_box") {
+        const pts = [[ann.x1, ann.y1], [ann.x2, ann.y1], [ann.x2, ann.y2], [ann.x1, ann.y2]];
+        worldPoly(ctx, pts, 0, 0);
+        ctx.fillStyle = ann.color;
+        ctx.fill();
+        ctx.strokeStyle = ann.border;
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        const c = project((ann.x1 + ann.x2) / 2, (ann.y1 + ann.y2) / 2);
+        pushLabel(c, ann.text, ann.border);
+      }
+    }
+
+    function queueOverlayAnnotation(ann) {
+      if (ann.type === "badge") {
+        const pt = project(ann.x, ann.y, PLAYER_HEIGHT);
+        overlayQueue.push({ kind: "badge", sx: pt.sx, sy: pt.sy - 16, text: ann.text, color: ann.color || "#facc15", anchorY: pt.sy });
+      } else if (ann.type === "flag") {
+        const pt = project(ann.x, ann.y, PLAYER_HEIGHT);
+        overlayQueue.push({ kind: "flag", sx: pt.sx, sy: pt.sy - 30, text: ann.text, anchorY: pt.sy });
+      }
+    }
+
+    function drawOverlays() {
+      // Stack overlapping callouts upward. Cards go last so they end up above
+      // the smaller labels rather than fighting them for the same slot.
+      const placed = [];
+      const ordered = [
+        ...overlayQueue.filter(o => o.kind === "label"),
+        ...overlayQueue.filter(o => o.kind !== "label")
+      ];
+
+      ordered.forEach(o => {
+        const isLabel = o.kind === "label";
+        ctx.font = isLabel ? "bold 10px sans-serif" : "bold 9.5px sans-serif";
+        const text = o.kind === "flag" ? `🚩 ${o.text}` : o.text;
+        o.w = ctx.measureText(text).width + (isLabel ? 6 : 14);
+        const step = isLabel ? 13 : 20;
+
+        // Keep cards on screen; a penalty callout clipped by the edge is
+        // exactly the thing the viewer needs to read.
+        o.sx = clamp(o.sx, o.w / 2 + 4, Math.max(o.w / 2 + 4, W - o.w / 2 - 4));
+
+        let y = o.sy;
+        let guard = 0;
+        // Only items that actually overlap horizontally can collide.
+        while (placed.some(p => Math.abs(p.x - o.sx) < (p.w + o.w) / 2 && Math.abs(p.y - y) < step)
+               && guard++ < 12) {
+          y -= step;
+        }
+        placed.push({ x: o.sx, y, w: o.w });
+        o.sy = y;
+      });
+
+      ordered.forEach(o => {
+        if (o.kind === "label") {
+          ctx.font = "bold 10px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          // Dark outline keeps small text legible over bright turf and tokens.
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = "rgba(6, 10, 18, 0.85)";
+          ctx.strokeText(o.text, o.sx, o.sy);
+          ctx.fillStyle = o.color;
+          ctx.fillText(o.text, o.sx, o.sy);
+          return;
+        }
+
+        const isFlag = o.kind === "flag";
+        ctx.font = "bold 9.5px sans-serif";
+        const text = isFlag ? `🚩 ${o.text}` : o.text;
+        const w = o.w;
+
+        // Leader line back down to whatever the card is describing.
+        ctx.strokeStyle = isFlag ? "rgba(239, 68, 68, 0.7)" : "rgba(148, 163, 184, 0.6)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(o.sx, o.sy + 9);
+        ctx.lineTo(o.sx, o.anchorY);
+        ctx.stroke();
+
+        ctx.fillStyle = isFlag ? "rgba(239, 68, 68, 0.95)" : "rgba(15, 23, 42, 0.92)";
+        roundRect(ctx, o.sx - w / 2, o.sy - 9, w, 18, 5);
+        ctx.fill();
+        ctx.strokeStyle = isFlag ? "#ffffff" : (o.color || "#facc15");
+        ctx.lineWidth = 1.2;
+        roundRect(ctx, o.sx - w / 2, o.sy - 9, w, 18, 5);
+        ctx.stroke();
+
+        ctx.fillStyle = isFlag ? "#ffffff" : o.color;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, o.sx, o.sy);
+      });
+
+      overlayQueue = [];
+    }
+
+    function roundRect(g, x, y, w, h, r) {
+      g.beginPath();
+      g.moveTo(x + r, y);
+      g.arcTo(x + w, y, x + w, y + h, r);
+      g.arcTo(x + w, y + h, x, y + h, r);
+      g.arcTo(x, y + h, x, y, r);
+      g.arcTo(x, y, x + w, y, r);
+      g.closePath();
+    }
+
+    /* =========================================================================
+       MOTION PATHS
+
+       Trails are sampled from the rule's own animation rather than recorded as
+       the clock runs. Deriving them means they are already complete the instant
+       the toggle is switched on, they are correct while paused, and scrubbing
+       the timeline in either direction shows exactly the route run so far.
+       ========================================================================= */
+    const PATH_STEPS = 90;
+    const pathCache = new Map();
+
+    function rulePathTracks(rule) {
+      let cached = pathCache.get(rule.id);
+      if (cached) return cached;
+
+      const losX = rule.losX || 45;
+      const duration = rule.duration || 6;
+      const tracks = new Map();
+
+      for (let i = 0; i <= PATH_STEPS; i++) {
+        const frame = rule.animate((i / PATH_STEPS) * duration, ctx, W, H, 1, losX) || {};
+        (frame.players || []).forEach(p => {
+          const key = `${p.team}${p.num}`;
+          let arr = tracks.get(key);
+          if (!arr) { arr = []; tracks.set(key, arr); }
+          arr.push({ x: p.x, y: p.y, team: p.team });
+        });
+      }
+
+      // Players who hold their spot would render as a dot; that is noise, not a route.
+      tracks.forEach((arr, key) => {
+        let travelled = 0;
+        for (let i = 1; i < arr.length; i++) {
+          travelled += Math.hypot(arr[i].x - arr[i - 1].x, arr[i].y - arr[i - 1].y);
+        }
+        if (travelled < 0.8) tracks.delete(key);
+      });
+
+      cached = { tracks, duration };
+      pathCache.set(rule.id, cached);
+      return cached;
+    }
+
+    function drawPaths() {
+      const rule = RULES_DATA[currentRuleIndex];
+      const { tracks, duration } = rulePathTracks(rule);
+      const upTo = Math.round(clamp(animTime / duration, 0, 1) * PATH_STEPS);
+      if (upTo < 1) return;
+
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      tracks.forEach(arr => {
+        const end = Math.min(upTo, arr.length - 1);
+        for (let i = 1; i <= end; i++) {
+          const a = project(arr[i - 1].x, arr[i - 1].y, 0.05);
+          const b = project(arr[i].x, arr[i].y, 0.05);
+          const alpha = (i / end) * 0.7;
+          ctx.strokeStyle = arr[i].team === "O"
+            ? `rgba(56, 189, 248, ${alpha})`
+            : `rgba(248, 113, 113, ${alpha})`;
+          ctx.beginPath();
+          ctx.moveTo(a.sx, a.sy);
+          ctx.lineTo(b.sx, b.sy);
+          ctx.stroke();
+        }
+      });
+    }
+
+    /* =========================================================================
+       CAMERA ANIMATION + FRAME LOOP
+       ========================================================================= */
+    function camIsSettling() {
+      return Math.abs(cam.tilt - camTarget.tilt) > 1e-4
+        || Math.abs(cam.yaw - camTarget.yaw) > 1e-4
+        || Math.abs(cam.scale - camTarget.scale) > 1e-3
+        || Math.abs(cam.cx - camTarget.cx) > 1e-3
+        || Math.abs(cam.cy - camTarget.cy) > 1e-3;
+    }
+
+    function stepCamera(dt) {
+      if (!camIsSettling()) return;
+      if (reduceMotion.matches) {
+        cam.tilt = camTarget.tilt; cam.yaw = camTarget.yaw;
+        cam.scale = camTarget.scale; cam.cx = camTarget.cx; cam.cy = camTarget.cy;
+        return;
+      }
+      // Frame-rate independent exponential approach.
+      const k = 1 - Math.exp(-dt * 9);
+      cam.tilt += (camTarget.tilt - cam.tilt) * k;
+      cam.yaw += (camTarget.yaw - cam.yaw) * k;
+      cam.scale += (camTarget.scale - cam.scale) * k;
+      cam.cx += (camTarget.cx - cam.cx) * k;
+      cam.cy += (camTarget.cy - cam.cy) * k;
+    }
+
+    function renderScene() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = "#060a12";
+      ctx.fillRect(0, 0, W, H);
+
+      const rule = RULES_DATA[currentRuleIndex];
+      const losX = rule.losX || 45;
+      const frame = rule.animate(animTime, ctx, W, H, cam.scale, losX) || {};
+      const players = frame.players || [];
+
+      // Rules that ignore the shared LOS report where the camera should look.
+      focusX = frame.focusX || losX;
+
+      // 1. Static field geometry
+      drawFieldLayer();
+
+      // 2. Live turf markings and turf-plane annotations
+      if (isZoomed) drawScrimmageMarkings(losX);
+      if (frame.annotations) {
+        frame.annotations.filter(a => a.type === "zone_box").forEach(drawTurfAnnotation);
+      }
+
+      // 3. Motion trails
+      if (showPaths) drawPaths();
+
+      if (frame.annotations) {
+        frame.annotations.filter(a => a.type === "measure").forEach(drawTurfAnnotation);
+      }
+
+      // 4. Every shadow before any body, so a near body is never overdrawn by
+      //    a far object's shadow.
+      players.forEach(p => drawGroundShadow(p.x, p.y, 0, PLAYER_RADIUS));
+      if (frame.ball) drawGroundShadow(frame.ball.x, frame.ball.y, frame.ball.z || 0, 0.3);
+
+      // 5. Painter's algorithm over the depth key
+      const entities = players.map(p => ({ depth: project(p.x, p.y).depth, draw: () => drawPlayer(p) }));
+      if (frame.ball) {
+        const b = frame.ball;
+        entities.push({ depth: project(b.x, b.y).depth + 0.01, draw: () => drawBall(b) });
+      }
+      entities.sort((a, b) => a.depth - b.depth).forEach(e => e.draw());
+
+      // 6. Screen-space cards last
+      if (frame.annotations) frame.annotations.forEach(queueOverlayAnnotation);
+      drawOverlays();
+
+      if (frame.status) {
+        const el = document.getElementById("panelStatus");
+        if (el.textContent !== frame.status) el.textContent = frame.status;
+      }
+    }
+
+    let needsRedraw = true;
+    let rafId = null;
+    let lastTimestamp = null;
+
+    function requestRedraw() {
+      needsRedraw = true;
+      if (rafId === null && !document.hidden) {
+        lastTimestamp = null;
+        rafId = requestAnimationFrame(frameLoop);
+      }
+    }
+
+    function busy() {
+      return isPlaying || camIsSettling() || gestureActive() || inertiaActive() || needsRedraw;
+    }
+
+    function frameLoop(timestamp) {
+      rafId = null;
+      if (lastTimestamp === null) lastTimestamp = timestamp;
+      const dt = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
+      lastTimestamp = timestamp;
+
+      const rule = RULES_DATA[currentRuleIndex];
+      const duration = rule.duration || 6;
+
+      if (isPlaying) {
+        animTime += dt * playbackSpeed;
+        if (animTime > duration) animTime = 0;
+        syncTimeline(duration);
+      }
+
+      stepInertia(dt);
+      stepCamera(dt);
+
+      // Framing is solved per rule rather than per frame: the region already
+      // covers the whole play, so the camera can sit still while it runs.
+      needsRedraw = false;
+      renderScene();
+
+      if (busy()) {
+        rafId = requestAnimationFrame(frameLoop);
+      }
+    }
+
+    function syncTimeline(duration) {
+      seekSlider.value = (animTime / duration) * 100;
+      timeDisplay.textContent = `${animTime.toFixed(1)}s`;
+    }
+
+    // Stop burning battery entirely while backgrounded.
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+      } else {
+        requestRedraw();
+      }
+    });
+
+    /* =========================================================================
+       CAMERA GESTURES
+
+       One finger pans, two fingers pinch to zoom / twist to orbit / drag
+       vertically to tilt. Two-finger intent is latched on first threshold
+       crossing so the view cannot jitter between modes mid-gesture.
+       ========================================================================= */
+    const PAN_OVERSHOOT = 9;   // yards of rubber band past the field edge
+    const pointers = new Map();
+    let gesture = null;
+    let panVel = { x: 0, y: 0 };
+    let springing = false;
+
+    function gestureActive() { return gesture !== null; }
+    function inertiaActive() {
+      return springing || Math.hypot(panVel.x, panVel.y) > 0.02;
+    }
+    // Pinch and twist change the layer's shape; pan does not.
+    function gestureRebuildsLayer() {
+      return gesture && (gesture.mode === "zoom" || gesture.mode === "orbit" || gesture.mode === "tilt");
+    }
+
+    function markAdjusted() {
+      if (!cam.userAdjusted) {
+        cam.userAdjusted = true;
+        updateResetBtn();
+      }
+      // Keep the smoothing targets in step so they do not fight the finger.
+      camTarget.cx = cam.cx; camTarget.cy = cam.cy;
+      camTarget.scale = cam.scale; camTarget.yaw = cam.yaw; camTarget.tilt = cam.tilt;
+    }
+
+    function updateResetBtn() {
+      camResetBtn.classList.toggle("visible", cam.userAdjusted);
+    }
+
+    // Past the field edge the camera still moves, but with rising resistance
+    // and a hard stop at PAN_OVERSHOOT yards.
+    function rubberBand(value, lo, hi) {
+      if (value < lo) return Math.max(lo - PAN_OVERSHOOT, lo - (lo - value) * 0.35);
+      if (value > hi) return Math.min(hi + PAN_OVERSHOOT, hi + (value - hi) * 0.35);
+      return value;
+    }
+
+    function applyPanResistance() {
+      cam.cx = rubberBand(cam.cx, 0, TOTAL_LENGTH);
+      cam.cy = rubberBand(cam.cy, 0, FIELD_WIDTH);
+    }
+
+    // Keeping the camera centre over the field guarantees the field stays on screen.
+    function settlePan() {
+      const cx = clamp(cam.cx, 0, TOTAL_LENGTH);
+      const cy = clamp(cam.cy, 0, FIELD_WIDTH);
+      if (cx !== cam.cx || cy !== cam.cy) {
+        springing = true;
+        camTarget.cx = cx;
+        camTarget.cy = cy;
+      }
+    }
+
+    function stepInertia(dt) {
+      if (springing && !camIsSettling()) springing = false;
+      const speed = Math.hypot(panVel.x, panVel.y);
+      if (speed <= 0.02 || gestureActive()) return;
+
+      cam.cx += panVel.x * dt;
+      cam.cy += panVel.y * dt;
+      const decay = Math.exp(-dt * 4.2);
+      panVel.x *= decay;
+      panVel.y *= decay;
+      applyPanResistance();
+      camTarget.cx = cam.cx;
+      camTarget.cy = cam.cy;
+
+      if (Math.hypot(panVel.x, panVel.y) <= 0.02) {
+        panVel.x = panVel.y = 0;
+        settlePan();
+      }
+    }
+
+    function localPoint(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    }
+
+    function twoFingerState() {
+      const [a, b] = [...pointers.values()];
+      return {
+        dist: Math.hypot(b.x - a.x, b.y - a.y),
+        angle: Math.atan2(b.y - a.y, b.x - a.x),
+        mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }
+      };
+    }
+
+    function beginGesture() {
+      if (pointers.size === 1) {
+        const p = [...pointers.values()][0];
+        gesture = {
+          mode: "pan",
+          anchor: unproject(p.x, p.y),
+          origin: { ...p },
+          last: { ...p },
+          lastT: performance.now(),
+          moved: false
+        };
+        panVel.x = panVel.y = 0;
+      } else if (pointers.size >= 2) {
+        const st = twoFingerState();
+        gesture = {
+          mode: null,
+          moved: true,
+          start: st,
+          // Per-finger origins, so we can tell whether both have actually moved.
+          startPts: new Map([...pointers].map(([id, p]) => [id, { ...p }])),
+          anchor: unproject(st.mid.x, st.mid.y),
+          startScale: cam.scale,
+          startYaw: cam.yaw,
+          startTilt: cam.tilt
+        };
+      }
+    }
+
+    // Capture is a nicety that keeps moves flowing outside the element; it must
+    // never be able to abort gesture setup if the pointer is not capturable.
+    function tryCapture(el, pointerId) {
+      try { el.setPointerCapture?.(pointerId); } catch (_) { /* not capturable */ }
+    }
+
+    canvas.addEventListener("pointerdown", (e) => {
+      tryCapture(canvas, e.pointerId);
+      pointers.set(e.pointerId, localPoint(e));
+      springing = false;
+      beginGesture();
+      requestRedraw();
+    });
+
+    canvas.addEventListener("pointermove", (e) => {
+      if (!pointers.has(e.pointerId)) return;
+      pointers.set(e.pointerId, localPoint(e));
+      if (!gesture) return;
+
+      if (gesture.mode === "pan" && pointers.size === 1) {
+        const p = [...pointers.values()][0];
+        if (Math.hypot(p.x - gesture.origin.x, p.y - gesture.origin.y) > 8) gesture.moved = true;
+        // Re-pin the anchored yard under the finger; exact, so nothing drifts.
+        pinWorldToScreen(gesture.anchor, p.x, p.y);
+        applyPanResistance();
+
+        const now = performance.now();
+        const dtv = Math.max((now - gesture.lastT) / 1000, 0.001);
+        const o1 = screenOffsetToWorld(gesture.last.x, gesture.last.y);
+        const o2 = screenOffsetToWorld(p.x, p.y);
+        panVel.x = -(o2.x - o1.x) / dtv;
+        panVel.y = -(o2.y - o1.y) / dtv;
+        gesture.last = { ...p };
+        gesture.lastT = now;
+
+        markAdjusted();
+        requestRedraw();
+        return;
+      }
+
+      if (pointers.size < 2) return;
+      const st = twoFingerState();
+      const s = gesture.start;
+
+      if (!gesture.mode) {
+        // Browsers deliver a separate move per finger, so judging intent on the
+        // first event would see one finger pinned and read every two-finger
+        // drag as a pinch or a rotation. Wait until both fingers have moved.
+        let minD = Infinity, maxD = 0;
+        pointers.forEach((p, id) => {
+          const o = gesture.startPts.get(id);
+          const d = o ? Math.hypot(p.x - o.x, p.y - o.y) : 0;
+          minD = Math.min(minD, d);
+          maxD = Math.max(maxD, d);
+        });
+        if (minD < 10 && maxD < 45) return;
+
+        let dAng = st.angle - s.angle;
+        while (dAng > Math.PI) dAng -= Math.PI * 2;
+        while (dAng < -Math.PI) dAng += Math.PI * 2;
+
+        // Score each candidate against its own threshold and require the
+        // winner to lead clearly, so a near-tie does not latch arbitrarily.
+        const scores = [
+          ["zoom", Math.abs(st.dist / (s.dist || 1) - 1) / 0.12],
+          ["orbit", Math.abs(dAng) / 0.20],
+          ["tilt", Math.abs(st.mid.y - s.mid.y) / 26]
+        ].sort((a, b) => b[1] - a[1]);
+
+        if (scores[0][1] < 1 || scores[0][1] < scores[1][1] * 1.35) return;
+        gesture.mode = scores[0][0];
+      }
+
+      if (gesture.mode === "zoom") {
+        cam.scale = clamp(gesture.startScale * (st.dist / (s.dist || 1)), baseFitScale * 0.85, baseFitScale * 4);
+      } else if (gesture.mode === "orbit") {
+        let dAng = st.angle - s.angle;
+        while (dAng > Math.PI) dAng -= Math.PI * 2;
+        while (dAng < -Math.PI) dAng += Math.PI * 2;
+        cam.yaw = clamp(gesture.startYaw + dAng, -MAX_YAW, MAX_YAW);
+      } else if (gesture.mode === "tilt") {
+        // Dragging up tips the camera toward the horizon, as in Maps.
+        cam.tilt = clamp(gesture.startTilt + (s.mid.y - st.mid.y) * 0.006, 0, MAX_TILT);
+        syncTiltBtn();
+      }
+
+      // Hold the pinch midpoint steady through zoom, orbit and tilt alike.
+      pinWorldToScreen(gesture.anchor, st.mid.x, st.mid.y);
+      applyPanResistance();
+      markAdjusted();
+      requestRedraw();
+    });
+
+    let lastGestureMoved = false;
+
+    function endPointer(e) {
+      if (!pointers.delete(e.pointerId)) return;
+      if (pointers.size === 0) {
+        const wasPan = gesture && gesture.mode === "pan";
+        lastGestureMoved = !!(gesture && gesture.moved);
+        gesture = null;
+        if (!wasPan) panVel.x = panVel.y = 0;
+        settlePan();
+      } else {
+        beginGesture();
+      }
+      requestRedraw();
+    }
+
+    canvas.addEventListener("pointerup", endPointer);
+    canvas.addEventListener("pointercancel", endPointer);
+
+    // Trackpad / mouse wheel zoom, anchored the same way as pinch.
+    canvas.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const p = localPoint(e);
+      const anchor = unproject(p.x, p.y);
+      cam.scale = clamp(cam.scale * Math.exp(-e.deltaY * 0.0016), baseFitScale * 0.85, baseFitScale * 4);
+      pinWorldToScreen(anchor, p.x, p.y);
+      applyPanResistance();
+      markAdjusted();
+      requestRedraw();
+    }, { passive: false });
+
+    // Safari's own pinch-zoom would otherwise scale the whole page.
+    ["gesturestart", "gesturechange", "gestureend"].forEach(type => {
+      canvas.addEventListener(type, (e) => e.preventDefault());
+    });
+
+    // Double tap / double click resets to the active preset.
+    let lastTapT = 0, lastTapX = 0, lastTapY = 0;
+    canvas.addEventListener("pointerup", (e) => {
+      // A pan that ends near where a previous tap landed is not a double tap.
+      if (lastGestureMoved) { lastTapT = 0; return; }
+      const p = localPoint(e);
+      const now = performance.now();
+      if (now - lastTapT < 320 && Math.hypot(p.x - lastTapX, p.y - lastTapY) < 30) {
+        resetCamera();
+        lastTapT = 0;
+      } else {
+        lastTapT = now; lastTapX = p.x; lastTapY = p.y;
+      }
+    });
+
+    function resetCamera() {
+      panVel.x = panVel.y = 0;
+      springing = false;
+      fitCamera();
+    }
+
+    camResetBtn.addEventListener("click", resetCamera);
+
+    /* =========================================================================
+       BOTTOM SHEET
+       ========================================================================= */
+    // Fractions of sheet height hidden below the fold at each snap point.
+    const SNAPS = [0, 0.45, 0.78];
+    let snapIndex = 1;
+    let sheetDrag = null;
+
+    function sheetHeight() { return ruleSheet.offsetHeight || 1; }
+
+    function applySnap(animate) {
+      ruleSheet.classList.toggle("animating", animate !== false);
+      ruleSheet.style.setProperty("--sheet-y", `${SNAPS[snapIndex] * sheetHeight()}px`);
+      // Both the visible centre and the fit scale depend on how much field the
+      // sheet is covering, so re-solve once it has finished moving.
+      setTimeout(() => {
+        updateViewCenter();
+        if (!cam.userAdjusted) fitCamera();
+        requestRedraw();
+      }, animate === false ? 0 : 300);
+    }
+
+    function setSnap(i, animate) {
+      snapIndex = clamp(i, 0, SNAPS.length - 1);
+      applySnap(animate);
+    }
+
+    sheetGrabber.addEventListener("pointerdown", (e) => {
+      tryCapture(sheetGrabber, e.pointerId);
+      ruleSheet.classList.remove("animating");
+      sheetDrag = { startY: e.clientY, startOffset: SNAPS[snapIndex] * sheetHeight() };
+    });
+
+    sheetGrabber.addEventListener("pointermove", (e) => {
+      if (!sheetDrag) return;
+      const h = sheetHeight();
+      const offset = clamp(sheetDrag.startOffset + (e.clientY - sheetDrag.startY), 0, SNAPS[SNAPS.length - 1] * h);
+      ruleSheet.style.setProperty("--sheet-y", `${offset}px`);
+    });
+
+    function endSheetDrag(e) {
+      if (!sheetDrag) return;
+      const h = sheetHeight();
+      const offset = clamp(sheetDrag.startOffset + (e.clientY - sheetDrag.startY), 0, SNAPS[SNAPS.length - 1] * h);
+      sheetDrag = null;
+      // Snap to whichever stop the sheet was released nearest to.
+      let best = 0, bestD = Infinity;
+      SNAPS.forEach((s, i) => {
+        const d = Math.abs(s * h - offset);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      setSnap(best, true);
+    }
+
+    sheetGrabber.addEventListener("pointerup", endSheetDrag);
+    sheetGrabber.addEventListener("pointercancel", endSheetDrag);
+    sheetGrabber.addEventListener("click", () => {
+      if (!sheetDrag) setSnap(snapIndex === 0 ? 1 : 0, true);
+    });
+    sheetGrabber.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSnap(snapIndex === 0 ? 1 : 0, true); }
+    });
+
+    // Horizontal swipe on the panel steps rules; the canvas is busy panning.
+    let swipe = null;
+    rulePanel.addEventListener("pointerdown", (e) => {
+      swipe = { x: e.clientX, y: e.clientY };
+    });
+    rulePanel.addEventListener("pointerup", (e) => {
+      if (!swipe) return;
+      const dx = e.clientX - swipe.x;
+      const dy = e.clientY - swipe.y;
+      swipe = null;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        selectRule(currentRuleIndex + (dx < 0 ? 1 : -1));
+      }
+    });
+
+    /* =========================================================================
+       UI BUILDER
+       ========================================================================= */
+    // Penalty yardage is already stated on every rule, so the yardage tabs are
+    // derived from it rather than duplicated as hand-maintained categories.
+    function deriveCats(rule) {
+      const cats = [rule.cat];
+      const m = /^(\d+)\s*Yards?/i.exec(rule.penalty || "");
+      if (m) {
+        const tab = `${m[1]}yd`;
+        if (!cats.includes(tab)) cats.push(tab);
+      }
+      return cats;
+    }
+
+    function buildSidebar() {
+      const list = document.getElementById("rulesList");
+      list.innerHTML = "";
+
+      RULES_DATA.forEach((rule, idx) => {
+        const item = document.createElement("div");
+        item.className = `rule-item ${idx === currentRuleIndex ? "active" : ""}`;
+        item.dataset.index = idx;
+        item.dataset.cats = deriveCats(rule).join(" ");
+
+        item.innerHTML = `
+          <div class="rule-item-header">
+            <span class="rule-title">${idx + 1}. ${rule.title}</span>
+            <span class="rule-tag ${rule.tagClass}">${rule.tag}</span>
+          </div>
+          <div class="rule-item-desc">${rule.text}</div>
+        `;
+
+        item.addEventListener("click", () => {
+          selectRule(idx);
+          closeDrawer();
+        });
+
+        list.appendChild(item);
+      });
+
+      document.getElementById("ruleCountBadge").textContent = RULES_DATA.length;
+    }
+
+    function selectRule(index) {
+      currentRuleIndex = (index + RULES_DATA.length) % RULES_DATA.length;
+      animTime = 0;
+
+      const rule = RULES_DATA[currentRuleIndex];
+      document.querySelectorAll(".rule-item").forEach((el, idx) => {
+        el.classList.toggle("active", idx === currentRuleIndex);
+      });
+
+      document.getElementById("panelTitleText").textContent = rule.title;
+      document.getElementById("panelSource").textContent = rule.source;
+      document.getElementById("panelText").textContent = rule.text;
+      document.getElementById("panelNoteText").textContent = rule.adalNote;
+      document.getElementById("panelPenalty").textContent = rule.penalty;
+      document.getElementById("panelCategory").textContent = rule.cat.toUpperCase();
+
+      focusX = rule.losX || 45;
+
+      // Each rule reverts to its own preferred framing, so a one-off toggle on the
+      // previous rule does not follow you into a play it does not suit.
+      if (isZoomed !== prefersZoom(rule)) {
+        isZoomed = prefersZoom(rule);
+        syncViewBtn();
+        cam.userAdjusted = false;
+        updateResetBtn();
+      }
+
+      // A manual framing is deliberately preserved across rule changes.
+      if (!cam.userAdjusted) fitCamera();
+      syncTimeline(rule.duration || 6);
+      requestRedraw();
+    }
+
+    /* ---------- filtering: search and category are ANDed in one pass ---------- */
+    const searchInput = document.getElementById("searchInput");
+    let activeCat = "all";
+
+    function applyFilters() {
+      const q = searchInput.value.trim().toLowerCase();
+      document.querySelectorAll(".rule-item").forEach(item => {
+        const catOk = activeCat === "all" || item.dataset.cats.split(" ").includes(activeCat);
+        const textOk = !q || item.textContent.toLowerCase().includes(q);
+        item.style.display = (catOk && textOk) ? "block" : "none";
+      });
+    }
+
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        applyFilters();
+      });
+    });
+
+    searchInput.addEventListener("input", applyFilters);
+
+    /* ---------- playback ---------- */
+    document.getElementById("prevRuleBtn").addEventListener("click", () => selectRule(currentRuleIndex - 1));
+    document.getElementById("nextRuleBtn").addEventListener("click", () => selectRule(currentRuleIndex + 1));
+
+    playPauseBtn.addEventListener("click", () => {
+      isPlaying = !isPlaying;
+      playPauseBtn.textContent = isPlaying ? "⏸" : "▶";
+      requestRedraw();
+    });
+
+    const SPEEDS = [0.5, 1.0, 1.5, 2.0];
+    speedBtn.addEventListener("click", () => {
+      const next = (SPEEDS.indexOf(playbackSpeed) + 1) % SPEEDS.length;
+      playbackSpeed = SPEEDS[next];
+      speedBtn.textContent = `${playbackSpeed.toFixed(1)}x`;
+      requestRedraw();
+    });
+
+    seekSlider.addEventListener("input", (e) => {
+      const duration = RULES_DATA[currentRuleIndex].duration || 6;
+      animTime = (parseFloat(e.target.value) / 100) * duration;
+      timeDisplay.textContent = `${animTime.toFixed(1)}s`;
+      requestRedraw();
+    });
+
+    /* ---------- view presets ---------- */
+    function syncViewBtn() {
+      viewToggleBtn.textContent = isZoomed ? "🔍 Scrimmage" : "🌐 Full Field";
+      viewToggleBtn.classList.toggle("active", isZoomed);
+    }
+
+    viewToggleBtn.addEventListener("click", () => {
+      isZoomed = !isZoomed;
+      syncViewBtn();
+      resetCamera();
+    });
+
+    function syncTiltBtn() {
+      tiltOn = cam.tilt > ISO_TILT * 0.4;
+      tiltToggleBtn.classList.toggle("active", tiltOn);
+      tiltToggleBtn.textContent = tiltOn ? "⬔ Isometric" : "⬓ Top-Down";
+    }
+
+    tiltToggleBtn.addEventListener("click", () => {
+      tiltOn = !tiltOn;
+      camTarget.tilt = tiltOn ? ISO_TILT : 0;
+      camTarget.yaw = tiltOn ? ISO_YAW : 0;
+      tiltToggleBtn.classList.toggle("active", tiltOn);
+      tiltToggleBtn.textContent = tiltOn ? "⬔ Isometric" : "⬓ Top-Down";
+      // Tilting changes the projected footprint, so re-solve the fit.
+      if (!cam.userAdjusted) {
+        baseFitScale = scaleToFit(regionForView(), camTarget.tilt, camTarget.yaw);
+        camTarget.scale = baseFitScale;
+      }
+      requestRedraw();
+    });
+
+    pathToggleBtn.addEventListener("click", () => {
+      showPaths = !showPaths;
+      pathToggleBtn.classList.toggle("active", showPaths);
+      requestRedraw();
+    });
+
+    /* ---------- mobile drawer ---------- */
+    const sidebar = document.getElementById("sidebar");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const drawerOpenBtn = document.getElementById("drawerOpenBtn");
+
+    function openDrawer() {
+      sidebar.classList.add("open");
+      drawerBackdrop.classList.add("open");
+    }
+
+    function closeDrawer() {
+      sidebar.classList.remove("open");
+      drawerBackdrop.classList.remove("open");
+    }
+
+    drawerOpenBtn.addEventListener("click", openDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT") return;
+      if (e.key === "ArrowRight") selectRule(currentRuleIndex + 1);
+      else if (e.key === "ArrowLeft") selectRule(currentRuleIndex - 1);
+      else if (e.key === "0") resetCamera();
+    });
+
+    /* =========================================================================
+       INITIALIZE
+       ========================================================================= */
+    resizeCanvas();
+    buildSidebar();
+    applyFilters();
+    setSnap(1, false);
+    selectRule(0);
+    syncViewBtn();
+    syncTiltBtn();
+    fitCamera({ immediate: true });
+    playPauseBtn.textContent = "⏸";
+    requestRedraw();
+  </script>
+</body>
+</html>
